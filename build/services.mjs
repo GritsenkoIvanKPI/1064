@@ -86,22 +86,6 @@ ${s.facts.map(([b, t]) => `          <li><b>${typo(b)}</b><span>${typo(t)}</span
     </section>
 `;
 
-const subnav = (s) => {
-  const items = s.trauma
-    ? [['what', 'Що це'], ['initiative', 'Ініціатива'], ['results', 'Результати'], ['faq', 'Запитання'], ['contacts', 'Подати заявку']]
-    : [['methods', 'Методи'], ['process', 'Процедура'], ['results', 'Результати'], ['price', 'Ціна'], ['reviews', 'Відгуки'], ['faq', 'Запитання'], ['contacts', 'Запис']];
-  return `
-    <!-- ============ IN-PAGE NAVIGATION ============ -->
-    <nav class="filters subnav" aria-label="Розділи сторінки" data-subnav>
-      <div class="container">
-        <div class="filters__list">
-${items.map(([id, t]) => `          <a class="filter" href="#${id}">${typo(t, { glue: false })}</a>`).join('\n')}
-        </div>
-      </div>
-    </nav>
-`;
-};
-
 const head = (id, h2, lead) => `        <div class="head">
           <div data-reveal><h2 class="h2" id="${id}">${accent(h2)}</h2></div>${lead ? `
           <div class="head__aside" data-reveal><p class="lead">${typo(lead)}</p></div>` : ''}
@@ -438,7 +422,7 @@ ${jsonld(s)}
 <body class="page-light page-service${s.trauma ? ' page-trauma' : ''}">
 
 ${header(s)}  <main>
-${hero(s)}${subnav(s)}${s.trauma
+${hero(s)}${s.trauma
     ? what(s) + initiative(s) + cases(s) + reviews(s) + seo(s) + faq(s)
     : methods(s) + processSec(s) + cta(s) + cases(s) + price(s) + cta2(s) + reviews(s) + seo(s) + faq(s) + related(s)}${contactSec(s)}  </main>
 

@@ -881,9 +881,6 @@ figure, blockquote { margin: 0; }
 }
 
 /* ============ SERVICE PAGES ============ */
-.page-service { --nav-h: 68px; }
-html:has(.page-service) { scroll-padding-top: 168px; }
-@media (max-width: 899px) { html:has(.page-service) { scroll-padding-top: 142px; } }
 
 /* Hero */
 .sv-hero { padding: calc(88px + var(--s-6)) 0 var(--s-6); }
@@ -917,12 +914,6 @@ html:has(.page-service) { scroll-padding-top: 168px; }
   .sv-hero__media img { position: absolute; inset: 0; }
   .sv-hero__price { left: 24px; bottom: 24px; padding: 18px 24px; }
 }
-
-/* In-page navigation (shares the look of the results filters) */
-.subnav { border-bottom: 1px solid var(--line); }
-.subnav .filter { background: none; border-color: transparent; padding: 0 16px; }
-.subnav .filter:hover { background: var(--surface); }
-.subnav .filter.is-current { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
 .sv-section { position: relative; }
 .sv-intro { display: grid; gap: var(--s-5); margin-bottom: clamp(32px, 4vw, 56px); }

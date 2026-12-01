@@ -186,31 +186,6 @@
   }
 
   /* ============ SERVICE PAGES ============ */
-  // In-page navigation: highlights the section being read
-  const subnav = $('[data-subnav]');
-  if (subnav) {
-    const links = $$('a', subnav);
-    const list = $('.filters__list', subnav);
-    const targets = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
-    let current = null;
-    const mark = () => {
-      const line = subnav.getBoundingClientRect().bottom + window.innerHeight * .25;
-      let active = null;
-      targets.forEach(t => { if (t.getBoundingClientRect().top <= line) active = t; });
-      if (active === current) return;
-      current = active;
-      links.forEach(a => {
-        const on = !!active && a.getAttribute('href') === `#${active.id}`;
-        a.classList.toggle('is-current', on);
-        if (on) { a.setAttribute('aria-current', 'true'); list.scrollTo({ left: a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
-        else a.removeAttribute('aria-current');
-      });
-    };
-    window.addEventListener('scroll', mark, { passive: true });
-    window.addEventListener('resize', mark);
-    mark();
-  }
-
   // "Which method suits me" picker
   $$('[data-picker]').forEach(pk => {
     const out = $('[data-picker-out]', pk), name = $('[data-picker-name]', pk), text = $('[data-picker-text]', pk);
