@@ -185,6 +185,61 @@
     go(0);
   }
 
+  /* ============ SERVICE PAGES ============ */
+  // In-page navigation: highlights the section being read
+  const subnav = $('[data-subnav]');
+  if (subnav) {
+    const links = $$('a', subnav);
+    const list = $('.filters__list', subnav);
+    const targets = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
+    let current = null;
+    const mark = () => {
+      const line = subnav.getBoundingClientRect().bottom + window.innerHeight * .25;
+      let active = null;
+      targets.forEach(t => { if (t.getBoundingClientRect().top <= line) active = t; });
+      if (active === current) return;
+      current = active;
+      links.forEach(a => {
+        const on = !!active && a.getAttribute('href') === `#${active.id}`;
+        a.classList.toggle('is-current', on);
+        if (on) { a.setAttribute('aria-current', 'true'); list.scrollTo({ left: a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
+        else a.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  }
+
+  // "Which method suits me" picker
+  $$('[data-picker]').forEach(pk => {
+    const out = $('[data-picker-out]', pk), name = $('[data-picker-name]', pk), text = $('[data-picker-text]', pk);
+    const opts = $$('.picker__opt', pk);
+    opts.forEach(o => o.addEventListener('click', () => {
+      opts.forEach(x => x.setAttribute('aria-pressed', String(x === o)));
+      out.classList.remove('is-laser', 'is-remover', 'is-both');
+      out.classList.add(`is-${o.dataset.method}`);
+      name.textContent = o.dataset.name;
+      text.textContent = o.dataset.text;
+    }));
+  });
+
+  // YouTube: the player loads only after a click
+  $$('[data-video]').forEach(a => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`;
+    f.title = a.getAttribute('aria-label') || 'Відео';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    const box = document.createElement('div');
+    box.className = 'video__frame is-on';
+    box.appendChild(f);
+    a.replaceWith(box);
+    f.focus();
+  }));
+
   /* ============ CONTACT FORM (backend to be connected) ============ */
   const form = $('#contact-form');
   if (form) {
