@@ -278,6 +278,10 @@ const TEAM = [
   ['Вікторія Фоменко', 'Фахівчиня з видалення'],
   ['Вікторія Алексєєва', 'Фахівчиня з видалення'],
 ];
+// Photo slot: a labelled placeholder now; pass src later to show the real photo
+const photo = (label, cls = '', src = '') => src
+  ? `<figure class="ph ${cls} ph--real" data-reveal><img src="${src}" alt="${attr(label)}" loading="lazy"></figure>`
+  : `<!-- Photo placeholder: ${label} --><figure class="ph ${cls}" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>${typo(label)}</figcaption></figure>`;
 const initials = (n) => n.split(' ').map((w) => w[0]).join('');
 const aboutPage = () => {
   const cta = absolutize(between(home, '    <!-- ============ CTA STRIP ============ -->', '    <!-- ============ ABOUT ============ -->')).replaceAll('href="#contact-form"', 'href="#contact-form"');
@@ -302,15 +306,38 @@ ${crumbs([['Головна', '/'], ['Про нас', '/pro-nas/']])}
           <li><b>5&nbsp;експертів</b><span>з медичною освітою</span></li>
           <li><b>30&nbsp;країн</b><span>працюють за&nbsp;нашою&nbsp;методикою</span></li>
         </ul>
+        ${photo('Спільне фото команди центру', 'ph--hero')}
       </div>
     </section>
 
     <section class="section" aria-labelledby="focus-title">
-      <div class="container sv-intro">
+      <div class="container split">
+        <div class="split__text">
         <h2 class="h2" id="focus-title" data-reveal>${accent(['Вузька спеціалізація', 'замість усього потроху'], true)}</h2>
         <div class="sv-intro__text" data-reveal>
           <p>${typo('Ми обрали одну справу: видалення татуювань і перманентного макіяжу брів, губ та повік. Працюємо з чорними, кольоровими й багатошаровими татуюваннями, складними пігментами та наслідками попередніх невдалих видалень.')}</p>
           <p>${typo('За роки роботи команда провела понад 50 000 процедур і зібрала портфоліо реальних результатів. Такий досвід дає надивленість: фахівці помічають нюанси, які безпосередньо впливають на вибір методики, ефективність і безпеку.')}</p>
+        </div>
+        </div>
+        ${photo('Фахівець центру під час процедури', 'ph--tall')}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="venues-title">
+      <div class="container">
+        <div class="head">
+          <div data-reveal><h2 class="h2" id="venues-title">${accent(['Два центри:', 'Львів і Харків'])}</h2></div>
+          <div class="head__aside" data-reveal><p class="lead">${typo('Однакові ціни, протоколи й обладнання в обох містах. Ось як виглядають наші простори.')}</p><a class="link link--btn" href="/kontakty/">Адреси і&nbsp;як&nbsp;дістатися</a></div>
+        </div>
+        <div class="venues">
+${LOCS.map((l) => `          <div class="venue">
+            <div class="venue__grid">
+              ${photo(`${l.city}: зона очікування`, 'venue__main')}
+              ${photo(`${l.city}: кабінет`, '')}
+              ${photo(`${l.city}: вхід до центру`, '')}
+            </div>
+            <p class="venue__cap"><b>${l.city}</b>${typo(l.addr)}</p>
+          </div>`).join('\n')}
         </div>
       </div>
     </section>
@@ -319,9 +346,9 @@ ${crumbs([['Головна', '/'], ['Про нас', '/pro-nas/']])}
       <div class="container">
         <h2 class="sv-sub" id="story-title" data-reveal>Наша історія</h2>
         <ol class="story">
-          <li class="story__item" data-reveal><b>2017</b><div><p class="story__title">${typo('Початок у Харкові')}</p><p>${typo('Історія почалася зі студії перманентного макіяжу, яку заснувала Марина Ларіна. Того ж року до роботи долучився Ярослав Вінніченко, і разом вони створили Центр 10/64 у Харкові.')}</p></div></li>
-          <li class="story__item" data-reveal><b>2022</b><div><p class="story__title">${typo('Другий центр і волонтерська ініціатива')}</p><p>${typo('Відкрився центр у Львові. Того ж року Ярослав Вінніченко об’єднав фахівців по всій Україні, щоб безоплатно видаляти травматичні татуювання військовим і цивільним, які постраждали від вибухів.')}</p></div></li>
-          <li class="story__item" data-reveal><b>Сьогодні</b><div><p class="story__title">${typo('П’ять експертів, два міста')}</p><p>${typo('Команда проводить близько 1 000 процедур щомісяця. Працюємо на каліброваних лазерах PRIME Laser Systems із кріоохолодженням і поєднуємо лазер із видаленням ремуверами.')}</p></div></li>
+          <li class="story__item" data-reveal><b>2017</b><div><p class="story__title">${typo('Початок у Харкові')}</p><p>${typo('Історія почалася зі студії перманентного макіяжу, яку заснувала Марина Ларіна. Того ж року до роботи долучився Ярослав Вінніченко, і разом вони створили Центр 10/64 у Харкові.')}</p></div>${photo('Перші роки центру в Харкові', 'story__ph')}</li>
+          <li class="story__item" data-reveal><b>2022</b><div><p class="story__title">${typo('Другий центр і волонтерська ініціатива')}</p><p>${typo('Відкрився центр у Львові. Того ж року Ярослав Вінніченко об’єднав фахівців по всій Україні, щоб безоплатно видаляти травматичні татуювання військовим і цивільним, які постраждали від вибухів.')}</p></div>${photo('Відкриття центру у Львові', 'story__ph')}</li>
+          <li class="story__item" data-reveal><b>Сьогодні</b><div><p class="story__title">${typo('П’ять експертів, два міста')}</p><p>${typo('Команда проводить близько 1 000 процедур щомісяця. Працюємо на каліброваних лазерах PRIME Laser Systems із кріоохолодженням і поєднуємо лазер із видаленням ремуверами.')}</p></div>${photo('Команда за роботою', 'story__ph')}</li>
         </ol>
       </div>
     </section>
@@ -351,11 +378,13 @@ ${TEAM.map(([n, r]) => `          <li class="member" data-reveal>
         </div>
         <div class="duo">
           <article class="duo__card" data-reveal>
+            ${photo('Система ULTRA REMOVER', 'duo__ph')}
             <h3 class="duo__title">ULTRA&nbsp;REMOVER</h3>
             <p class="duo__text">${typo('Українська сертифікована система ремуверів, яку Марина Ларіна та Ярослав Вінніченко створили разом із науковцями Лабораторії Інноваційних Біотехнологій (Львів). Сьогодні нею користуються понад 1 000 спеціалістів з видалення перманентного макіяжу й татуювань.')}</p>
             <p class="duo__best"><b>У центрі</b>${typo('видаляємо нею пігменти, які не бере лазер')}</p>
           </article>
           <article class="duo__card" data-reveal>
+            ${photo('Ярослав Вінніченко на конференції або навчанні', 'duo__ph')}
             <h3 class="duo__title">${typo('Методика безпечного видалення')}</h3>
             <p class="duo__text">${typo('Ярослав Вінніченко — автор методики, за якою працюють понад 600 фахівців у 30 країнах світу. Він виступав на понад 50 українських і міжнародних профільних конференціях, навчає спеціалістів і популяризує професійне видалення пігментів.')}</p>
             <p class="duo__best"><b>Для клієнта це</b>${typo('протокол, перевірений тисячами процедур')}</p>
@@ -365,20 +394,21 @@ ${TEAM.map(([n, r]) => `          <li class="member" data-reveal>
     </section>
 
     <section class="section section--dark sv-dark grain" aria-labelledby="help-title">
-      <div class="container on-dark sv-intro">
-        <h2 class="h2" id="help-title" data-reveal>${accent(['Волонтерська', 'ініціатива'])}</h2>
-        <div data-reveal>
+      <div class="container on-dark split">
+        <div class="split__text" data-reveal>
+          <h2 class="h2" id="help-title">${accent(['Волонтерська', 'ініціатива'])}</h2>
           <p class="sv-intro__text">${typo('З 2022 року ми безоплатно видаляємо травматичні татуювання військовим і цивільним, які постраждали від вибухів. Ярослав Вінніченко розробив для цього окремий протокол і увійшов до співавторів Консенсусу з лікування посткомбатних рубців.')}</p>
           <a class="btn btn--light help__btn" href="/poslugy/vydalennya-travmatychnyh-tatuyuvan/">Про ініціативу ${ARROW}</a>
         </div>
+        <figure class="help__ph" data-reveal><img src="/images/video-stb.jpg" alt="Ярослав Вінніченко з пацієнтом — кадр із сюжету «Вікон-новин» на СТБ" width="1280" height="720" loading="lazy"></figure>
       </div>
     </section>
 
     <section class="section" aria-label="Результати">
-      <div class="container call">
+      <div class="container"><div class="call">
         <p class="call__title">${typo('Тисячі реальних історій видалення — найкращий доказ експертності.')}</p>
         <div class="call__side"><a class="btn" href="/keysy/">Дивитися результати ${ARROW}</a></div>
-      </div>
+      </div></div>
     </section>
 
 ${cta.replace('Не&nbsp;знаєте, чи&nbsp;можна видалити саме ваше татуювання?', 'Хочете знати, що&nbsp;можна зробити саме у&nbsp;вашому&nbsp;випадку?')}${contact}`,

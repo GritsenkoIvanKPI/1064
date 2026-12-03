@@ -1217,3 +1217,38 @@ figure, blockquote { margin: 0; }
   .post__table td { text-align: right; }
 }
 @media (max-width: 479px) { .post__table table, .post__table tbody { display: block; width: 100%; } .post__table th, .post__table td { display: block; min-width: 0; } }
+
+/* ============ PHOTO SLOTS (About) ============ */
+.ph { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); border: 1px dashed rgba(36,35,33,.18);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-3); padding: var(--s-5); text-align: center; aspect-ratio: 4 / 3; }
+.ph__mark { width: clamp(44px, 5vw, 72px); opacity: .35; }
+.ph figcaption { font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 22em; }
+.ph--real { padding: 0; border: 0; background: var(--surface-2); box-shadow: var(--shadow-1); }
+.ph--real img { width: 100%; height: 100%; object-fit: cover; }
+.ph--hero { margin-top: var(--s-7); aspect-ratio: 4 / 3; }
+.ph--tall { aspect-ratio: 4 / 5; }
+@media (min-width: 700px) { .ph--hero { aspect-ratio: 21 / 9; } }
+
+.split { display: grid; gap: var(--s-6); align-items: center; }
+.split__text { display: grid; gap: var(--s-5); }
+@media (min-width: 900px) { .split { grid-template-columns: 1.1fr .9fr; gap: clamp(48px, 7vw, 120px); } }
+
+.venues { display: grid; gap: var(--s-7); }
+.venue__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.venue__grid .venue__main { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+.venue__grid .ph:not(.venue__main) { aspect-ratio: 1; }
+.venue__cap { margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); font-size: 15px; color: var(--muted); }
+.venue__cap b { font-family: var(--f-display); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -0.02em; color: var(--ink); }
+@media (min-width: 900px) {
+  .venues { grid-template-columns: 1fr 1fr; gap: var(--s-6); }
+  .venue__grid { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+  .venue__grid .venue__main { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: auto; min-height: 380px; }
+  .venue__grid .ph:not(.venue__main) { aspect-ratio: auto; }
+}
+
+.story__ph { aspect-ratio: 3 / 2; }
+@media (min-width: 900px) { .story__item { grid-template-columns: .8fr 1.5fr 1fr; align-items: start; gap: var(--s-7); } }
+.duo__ph { aspect-ratio: 16 / 9; margin-bottom: var(--s-5); background: var(--paper); }
+.help__ph { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; box-shadow: var(--shadow-2); }
+.help__ph img { width: 100%; height: 100%; object-fit: cover; }
+.help__btn { justify-self: start; }
