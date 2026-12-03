@@ -105,24 +105,39 @@ ${['laser', 'remover'].map((k) => { const [t, text, best] = s.methods[k]; return
 `;
 
 const processSec = (s) => `
-    <!-- ============ PROCESS & RECOVERY ============ -->
-    <section class="section sv-section" id="process" aria-label="Як проходить процедура та відновлення">
-      <div class="container">
-        <div class="sv-process">
-          <p class="sv-sub" data-reveal>${typo('Як проходить процедура', { glue: false })}</p>
-          <ol class="sv-steps">
-${s.process.map(([t, d], i) => `            <li class="pillar" data-reveal><span class="pillar__num">0${i + 1}</span><p class="pillar__title">${typo(t)}</p><p class="pillar__text">${typo(d)}</p></li>`).join('\n')}
+    <!-- ============ PROCESS (with real footage) ============ -->
+    <section class="section sv-section proc-section" id="process" aria-labelledby="process-title">
+      <div class="container proc">
+        <figure class="proc__media" data-reveal>
+          <video class="proc__video" muted loop playsinline preload="none" poster="/images/procedure-poster.jpg" data-autoplay aria-label="Відео: процедури видалення в Центрі 10/64">
+            <source data-src="/assets/video/procedure.mp4" type="video/mp4">
+          </video>
+          <figcaption class="proc__cap">${typo('Реальні процедури в наших центрах у Львові та Харкові')}</figcaption>
+        </figure>
+        <div class="proc__main">
+          <h2 class="sv-sub" id="process-title" data-reveal>${typo('Як проходить процедура', { glue: false })}</h2>
+          <ol class="proc__steps">
+${s.process.map(([t, d], i) => `            <li data-reveal><span class="proc__num">0${i + 1}</span><div><p class="proc__title">${typo(t)}</p><p class="proc__text">${typo(d)}</p></div></li>`).join('\n')}
           </ol>
           <p class="sv-prep" data-reveal><b>Підготовка.</b> ${typo(s.prep)}</p>
-          <p class="sv-sub" data-reveal>Відновлення</p>
-          <div class="heal">
-${[['laser', 'Після лазера'], ['remover', 'Після ремувера']].map(([k, t]) => `            <div class="heal__col" data-reveal>
-              <p class="heal__title">${typo(t)}</p>
-              <ol class="heal__list">
-${s.recovery[k].map(([a, b]) => `                <li><b>${typo(a)}</b><span>${typo(b)}</span></li>`).join('\n')}
-              </ol>
-            </div>`).join('\n')}
-          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECOVERY ============ -->
+    <section class="section sv-section heal-section" aria-labelledby="heal-title">
+      <div class="container">
+        <div class="head">
+          <div data-reveal><h2 class="h2" id="heal-title">${accent(['Відновлення', 'після процедури'])}</h2></div>
+          <div class="head__aside" data-reveal><p class="lead">${typo('Рекомендації та засоби для домашнього догляду ви отримаєте одразу після процедури.')}</p></div>
+        </div>
+        <div class="heal">
+${[['laser', 'Після лазера'], ['remover', 'Після ремувера']].map(([k, t]) => `          <div class="heal__col" data-reveal>
+            <p class="heal__title">${typo(t)}</p>
+            <ol class="heal__list">
+${s.recovery[k].map(([a, b]) => `              <li><b>${typo(a)}</b><span>${typo(b)}</span></li>`).join('\n')}
+            </ol>
+          </div>`).join('\n')}
         </div>
       </div>
     </section>

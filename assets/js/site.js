@@ -215,6 +215,19 @@
     f.focus();
   }));
 
+  // Section videos: load only when visible, play while on screen, still frame for reduced motion
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('video[data-autoplay]').forEach(v => {
+    if (still) return;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        const src = $('source[data-src]', v);
+        if (src) { src.src = src.dataset.src; src.removeAttribute('data-src'); v.load(); }
+        v.play().catch(() => {});
+      } else v.pause();
+    }, { rootMargin: '200px 0px', threshold: 0.01 }).observe(v);
+  });
+
   // Copy an address (for Waze, Google Maps, a taxi app)
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const label = b.textContent;
