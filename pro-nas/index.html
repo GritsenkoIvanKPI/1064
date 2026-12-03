@@ -219,26 +219,54 @@
 
     <section class="section" aria-labelledby="venues-title">
       <div class="container">
-        <div class="head">
-          <div data-reveal><h2 class="h2" id="venues-title">Два центри: <span class="accent">Львів і&nbsp;Харків</span></h2></div>
-          <div class="head__aside" data-reveal><p class="lead">Однакові ціни, протоколи й&nbsp;обладнання в&nbsp;обох містах. Ось як&nbsp;виглядають наші&nbsp;простори.</p><a class="link link--btn" href="/kontakty/">Адреси і&nbsp;як&nbsp;дістатися</a></div>
+        <div class="venues-head" data-reveal>
+          <h2 class="h2" id="venues-title">Два центри: <span class="accent">Львів і&nbsp;Харків</span></h2>
+          <p class="lead">Однакові ціни, протоколи й&nbsp;обладнання в&nbsp;обох містах. Ось як&nbsp;виглядають наші&nbsp;простори.</p>
         </div>
         <div class="venues">
-          <div class="venue">
-            <div class="venue__grid">
-              <!-- Photo placeholder: Львів: зона очікування --><figure class="ph venue__main" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Львів: зона&nbsp;очікування</figcaption></figure>
-              <!-- Photo placeholder: Львів: кабінет --><figure class="ph " data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Львів: кабінет</figcaption></figure>
-              <!-- Photo placeholder: Львів: вхід до центру --><figure class="ph " data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Львів: вхід до&nbsp;центру</figcaption></figure>
+          <div class="venue" data-reveal>
+            <div class="slider" data-slider aria-roledescription="карусель" aria-label="Фото центру: Львів">
+              <div class="slider__track" data-slider-track tabindex="0">
+                <div class="slider__slide" role="group" aria-roledescription="слайд" aria-label="1 з 4"><!-- Photo placeholder: Львів: вхід до центру --><figure class="ph ph--slide" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Львів: вхід до&nbsp;центру</figcaption></figure></div>
+                <div class="slider__slide" role="group" aria-roledescription="слайд" aria-label="2 з 4"><!-- Photo placeholder: Львів: зона очікування --><figure class="ph ph--slide" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Львів: зона&nbsp;очікування</figcaption></figure></div>
+                <div class="slider__slide" role="group" aria-roledescription="слайд" aria-label="3 з 4"><!-- Photo placeholder: Львів: кабінет --><figure class="ph ph--slide" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Львів: кабінет</figcaption></figure></div>
+                <div class="slider__slide" role="group" aria-roledescription="слайд" aria-label="4 з 4"><!-- Photo placeholder: Львів: обладнання --><figure class="ph ph--slide" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Львів: обладнання</figcaption></figure></div>
+              </div>
+              <div class="slider__bar">
+                <span class="slider__count" data-slider-count aria-live="polite">1 / 4</span>
+                <div class="slider__btns">
+                  <button class="arrow" type="button" data-slider-prev aria-label="Попереднє фото: Львів"><svg><use href="#i-left"/></svg></button>
+                  <button class="arrow arrow--next" type="button" data-slider-next aria-label="Наступне фото: Львів"><svg><use href="#i-right"/></svg></button>
+                </div>
+              </div>
             </div>
-            <p class="venue__cap"><b>Львів</b>просп.&nbsp;В’ячеслава Чорновола,&nbsp;67в</p>
+            <div class="venue__info">
+              <p class="venue__city">Львів</p>
+              <p class="venue__addr">просп.&nbsp;В’ячеслава Чорновола,&nbsp;67в</p>
+              <a class="link link--btn" href="/kontakty/">Як&nbsp;дістатися</a>
+            </div>
           </div>
-          <div class="venue">
-            <div class="venue__grid">
-              <!-- Photo placeholder: Харків: зона очікування --><figure class="ph venue__main" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Харків: зона&nbsp;очікування</figcaption></figure>
-              <!-- Photo placeholder: Харків: кабінет --><figure class="ph " data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Харків: кабінет</figcaption></figure>
-              <!-- Photo placeholder: Харків: вхід до центру --><figure class="ph " data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Харків: вхід до&nbsp;центру</figcaption></figure>
+          <div class="venue" data-reveal>
+            <div class="slider" data-slider aria-roledescription="карусель" aria-label="Фото центру: Харків">
+              <div class="slider__track" data-slider-track tabindex="0">
+                <div class="slider__slide" role="group" aria-roledescription="слайд" aria-label="1 з 4"><!-- Photo placeholder: Харків: вхід до центру --><figure class="ph ph--slide" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Харків: вхід до&nbsp;центру</figcaption></figure></div>
+                <div class="slider__slide" role="group" aria-roledescription="слайд" aria-label="2 з 4"><!-- Photo placeholder: Харків: зона очікування --><figure class="ph ph--slide" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Харків: зона&nbsp;очікування</figcaption></figure></div>
+                <div class="slider__slide" role="group" aria-roledescription="слайд" aria-label="3 з 4"><!-- Photo placeholder: Харків: кабінет --><figure class="ph ph--slide" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Харків: кабінет</figcaption></figure></div>
+                <div class="slider__slide" role="group" aria-roledescription="слайд" aria-label="4 з 4"><!-- Photo placeholder: Харків: обладнання --><figure class="ph ph--slide" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>Харків: обладнання</figcaption></figure></div>
+              </div>
+              <div class="slider__bar">
+                <span class="slider__count" data-slider-count aria-live="polite">1 / 4</span>
+                <div class="slider__btns">
+                  <button class="arrow" type="button" data-slider-prev aria-label="Попереднє фото: Харків"><svg><use href="#i-left"/></svg></button>
+                  <button class="arrow arrow--next" type="button" data-slider-next aria-label="Наступне фото: Харків"><svg><use href="#i-right"/></svg></button>
+                </div>
+              </div>
             </div>
-            <p class="venue__cap"><b>Харків</b>вул.&nbsp;Миколаївська, 4 (колишня&nbsp;Короленка)</p>
+            <div class="venue__info">
+              <p class="venue__city">Харків</p>
+              <p class="venue__addr">вул.&nbsp;Миколаївська, 4 (колишня&nbsp;Короленка)</p>
+              <a class="link link--btn" href="/kontakty/">Як&nbsp;дістатися</a>
+            </div>
           </div>
         </div>
       </div>

@@ -228,6 +228,18 @@
     }, { rootMargin: '200px 0px', threshold: 0.01 }).observe(v);
   });
 
+  // Photo sliders: native swipe/scroll-snap, arrows and a counter
+  $$('[data-slider]').forEach(sl => {
+    const track = $('[data-slider-track]', sl), count = $('[data-slider-count]', sl);
+    const slides = [...track.children], n = slides.length;
+    const index = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i) => track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: 'smooth' });
+    $('[data-slider-prev]', sl).addEventListener('click', () => go(index() - 1));
+    $('[data-slider-next]', sl).addEventListener('click', () => go(index() + 1));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); } });
+    let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { count.textContent = `${index() + 1} / ${n}`; }, 60); }, { passive: true });
+  });
+
   // Copy an address (for Waze, Google Maps, a taxi app)
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const label = b.textContent;

@@ -1351,3 +1351,28 @@ figure, blockquote { margin: 0; }
   .ab-hero .h1 { font-size: clamp(48px, 5.4vw, 84px); }
   .ab-hero__side { padding-bottom: 10px; }
 }
+
+/* ============ VENUE SLIDERS (About) ============ */
+.venues-head { display: grid; gap: var(--s-4); margin-bottom: clamp(32px, 4vw, 56px); }
+.venues-head .lead { max-width: 560px; }
+.venues { display: grid; gap: var(--s-7); }
+.slider { position: relative; }
+.slider__track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: var(--r-lg); }
+.slider__track::-webkit-scrollbar { display: none; }
+.slider__track:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.slider__slide { scroll-snap-align: start; }
+.slider .ph--slide { aspect-ratio: 4 / 3; border-radius: 0; border: 0; height: 100%; }
+.slider [data-reveal] { opacity: 1; transform: none; transition: none; }
+.slider__bar { margin-top: var(--s-4); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.slider__count { font-family: var(--f-display); font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.slider__btns { display: flex; gap: var(--s-2); }
+.slider .arrow:not(.arrow--next) { background: var(--surface); }
+.venue__info { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px var(--s-5); }
+.venue__city { font-family: var(--f-display); font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+.venue__addr { grid-column: 1; font-size: 15px; color: var(--muted); }
+.venue__info .link { grid-column: 2; grid-row: 1 / span 2; }
+@media (min-width: 900px) { .venues { grid-template-columns: 1fr 1fr; gap: var(--s-6); } }
+@media (max-width: 767px) { .venue__info { grid-template-columns: 1fr; } .venue__info .link { grid-column: 1; grid-row: auto; margin-top: var(--s-3); } }
+.venues { grid-template-columns: minmax(0, 1fr); }
+.venue, .slider, .slider__track { min-width: 0; }
+@media (min-width: 900px) { .venues { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

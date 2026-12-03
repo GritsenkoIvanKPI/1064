@@ -327,18 +327,29 @@ ${crumbs([['Головна', '/'], ['Про нас', '/pro-nas/']])}
 
     <section class="section" aria-labelledby="venues-title">
       <div class="container">
-        <div class="head">
-          <div data-reveal><h2 class="h2" id="venues-title">${accent(['Два центри:', 'Львів і Харків'])}</h2></div>
-          <div class="head__aside" data-reveal><p class="lead">${typo('Однакові ціни, протоколи й обладнання в обох містах. Ось як виглядають наші простори.')}</p><a class="link link--btn" href="/kontakty/">Адреси і&nbsp;як&nbsp;дістатися</a></div>
+        <div class="venues-head" data-reveal>
+          <h2 class="h2" id="venues-title">${accent(['Два центри:', 'Львів і Харків'])}</h2>
+          <p class="lead">${typo('Однакові ціни, протоколи й обладнання в обох містах. Ось як виглядають наші простори.')}</p>
         </div>
         <div class="venues">
-${LOCS.map((l) => `          <div class="venue">
-            <div class="venue__grid">
-              ${photo(`${l.city}: зона очікування`, 'venue__main')}
-              ${photo(`${l.city}: кабінет`, '')}
-              ${photo(`${l.city}: вхід до центру`, '')}
+${LOCS.map((l, i) => `          <div class="venue" data-reveal>
+            <div class="slider" data-slider aria-roledescription="карусель" aria-label="Фото центру: ${attr(l.city)}">
+              <div class="slider__track" data-slider-track tabindex="0">
+${['Вхід до центру', 'Зона очікування', 'Кабінет', 'Обладнання'].map((t, k) => `                <div class="slider__slide" role="group" aria-roledescription="слайд" aria-label="${k + 1} з 4">${photo(`${l.city}: ${t.toLowerCase()}`, 'ph--slide')}</div>`).join('\n')}
+              </div>
+              <div class="slider__bar">
+                <span class="slider__count" data-slider-count aria-live="polite">1 / 4</span>
+                <div class="slider__btns">
+                  <button class="arrow" type="button" data-slider-prev aria-label="Попереднє фото: ${attr(l.city)}"><svg><use href="#i-left"/></svg></button>
+                  <button class="arrow arrow--next" type="button" data-slider-next aria-label="Наступне фото: ${attr(l.city)}"><svg><use href="#i-right"/></svg></button>
+                </div>
+              </div>
             </div>
-            <p class="venue__cap"><b>${l.city}</b>${typo(l.addr)}</p>
+            <div class="venue__info">
+              <p class="venue__city">${l.city}</p>
+              <p class="venue__addr">${typo(l.addr)}</p>
+              <a class="link link--btn" href="/kontakty/">Як&nbsp;дістатися</a>
+            </div>
           </div>`).join('\n')}
         </div>
       </div>
