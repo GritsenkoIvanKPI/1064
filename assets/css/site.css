@@ -1376,3 +1376,15 @@ figure, blockquote { margin: 0; }
 .venues { grid-template-columns: minmax(0, 1fr); }
 .venue, .slider, .slider__track { min-width: 0; }
 @media (min-width: 900px) { .venues { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ============ BLOG COVERS ============ */
+.post-card { padding: 0; overflow: hidden; }
+.post-card__img { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
+.post-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.post-card > span:not(.post-card__img), .post-card > b { margin-inline: clamp(24px, 3vw, 36px); }
+.post-card__tag { margin-top: var(--s-5); }
+.post-card__meta { margin-bottom: clamp(24px, 3vw, 32px); }
+@media (hover: hover) { .post-card:hover .post-card__img img { transform: scale(1.04); } }
+.post__cover { margin: var(--s-7) 0 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface-2); box-shadow: var(--shadow-1); }
+.post__cover img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) { .post__cover { aspect-ratio: 21 / 9; } }
