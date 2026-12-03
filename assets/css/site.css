@@ -1281,3 +1281,8 @@ figure, blockquote { margin: 0; }
 .heal__list li::before { box-shadow: 0 0 0 4px var(--surface); }
 .heal__col:nth-child(2) .heal__list li::before { box-shadow: 0 0 0 4px var(--surface-2); }
 @media (min-width: 760px) { .heal { grid-template-columns: 1fr 1fr; gap: var(--s-5); } }
+/* Service hero without the figures row: text centred beside the photo */
+@media (min-width: 900px) {
+  .sv-hero__grid { grid-template-rows: auto; align-items: center; }
+  .sv-hero__media { grid-row: 1; min-height: min(600px, calc(100svh - 200px)); }
+}

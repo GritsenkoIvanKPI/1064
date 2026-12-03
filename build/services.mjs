@@ -42,9 +42,6 @@ const hero = (s) => `    <!-- ============ HERO ============ -->
           <img src="/images/${s.img}" alt="${attr(s.imgAlt)}" width="896" height="1200" fetchpriority="high">${s.price ? `
           <a class="sv-hero__price" href="#price"><b>${typo(s.price[0], { glue: false })}</b><span>${typo(s.price[1])}</span></a>` : ''}
         </div>
-        <ul class="sv-facts">
-${s.facts.map(([b, t]) => `          <li><b>${typo(b)}</b><span>${typo(t)}</span></li>`).join('\n')}
-        </ul>
       </div>
     </section>
 `;
