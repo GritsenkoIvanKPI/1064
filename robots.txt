@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://1064.com.ua/sitemap.xml

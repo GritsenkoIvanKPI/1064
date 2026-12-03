@@ -215,6 +215,23 @@
     f.focus();
   }));
 
+  // Copy an address (for Waze, Google Maps, a taxi app)
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const label = b.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Скопійовано'; }
+    catch { b.textContent = b.dataset.copy; }
+    setTimeout(() => { b.textContent = label; }, 2200);
+  }));
+
+  // Article contents: open on wide screens, a collapsible list on phones; closes after a tap
+  const toc = $('[data-toc]');
+  if (toc) {
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const sync = () => { toc.open = wide.matches; };
+    sync(); wide.addEventListener('change', sync);
+    $$('a', toc).forEach(a => a.addEventListener('click', () => { if (!wide.matches) toc.open = false; }));
+  }
+
   /* ============ CONTACT FORM (backend to be connected) ============ */
   const form = $('#contact-form');
   if (form) {
