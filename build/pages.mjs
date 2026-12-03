@@ -298,8 +298,16 @@ const aboutPage = () => {
     body: `    <section class="page-hero" aria-labelledby="page-title">
       <div class="container">
 ${crumbs([['Головна', '/'], ['Про нас', '/pro-nas/']])}
-        <h1 class="h1" id="page-title">${accent(['Про Центр 10/64:', 'тільки видалення'], true)}</h1>
-        <p class="lead">${typo('Центр 10/64 — не салон краси, а спеціалізований експертний центр, де щодня вирішують задачі з видалення татуювань і перманентного макіяжу будь-якого ступеня складності.')}</p>
+        <div class="ab-hero">
+          <h1 class="h1" id="page-title">${accent(['Про Центр 10/64:', 'тільки видалення'], true)}</h1>
+          <div class="ab-hero__side">
+            <p class="lead">${typo('Центр 10/64 — не салон краси, а спеціалізований експертний центр, де щодня вирішують задачі з видалення татуювань і перманентного макіяжу будь-якого ступеня складності.')}</p>
+            <div class="sv-ctas">
+              <a class="btn" href="#contact-form">Записатися на&nbsp;консультацію ${ARROW}</a>
+              <a class="link link--btn" href="/keysy/">Наші&nbsp;результати</a>
+            </div>
+          </div>
+        </div>
         ${photo('Спільне фото команди центру', 'ph--hero')}
       </div>
     </section>

@@ -16,31 +16,38 @@ const header = (s) => {
   return h;
 };
 
+const SHORT_NAME = { 'vydalennya-tatuyuvan': 'Татуювання', 'vydalennya-tatuazhu-briv': 'Брови', 'vydalennya-tatuazhu-gub': 'Губи', 'vydalennya-tatuazhu-povik': 'Повіки', 'vydalennya-travmatychnyh-tatuyuvan': 'Травматичні тату' };
 const hero = (s) => `    <!-- ============ HERO ============ -->
     <section class="sv-hero" aria-labelledby="page-title">
-      <div class="container sv-hero__grid">
+      <div class="sv-hero__media">
+        <!-- Placeholder photo: replace with a real one -->
+        <img src="/images/${s.img}" alt="${attr(s.imgAlt)}" width="896" height="1200" fetchpriority="high">${s.price ? `
+        <a class="sv-hero__price" href="#price"><b>${typo(s.price[0], { glue: false })}</b><span>${typo(s.price[1])}</span></a>` : ''}
+      </div>
+      <div class="container sv-hero__inner">
         <div class="sv-hero__main">
-          <nav class="crumbs" aria-label="Навігація">
+          <nav class="crumbs" aria-label="Навігація" data-in="1">
             <ol>
               <li><a href="/">Головна</a></li>
               <li><a href="/#services">Послуги</a></li>
               <li><span aria-current="page">${typo(s.crumb || s.name, { glue: false })}</span></li>
             </ol>
           </nav>
-          <h1 class="h1" id="page-title">${accent(s.h1, true)}</h1>
-          <p class="lead">${typo(s.sub)}</p>
-          <div class="sv-ctas">
+          <h1 class="h1" id="page-title" data-in="2">${accent(s.h1, true)}</h1>
+          <p class="lead" data-in="3">${typo(s.sub)}</p>
+          <div class="sv-ctas" data-in="4">
             ${s.trauma
     ? `<a class="btn" href="#contact-form">Подати заявку ${ARROW}</a>
             <a class="link link--btn" href="#initiative">Про&nbsp;ініціативу</a>`
     : `<a class="btn" href="#contact-form">Записатися на&nbsp;консультацію ${ARROW}</a>
             <a class="link link--btn" href="#price">Дізнатися&nbsp;ціну</a>`}
-          </div>
-        </div>
-        <div class="sv-hero__media">
-          <!-- Placeholder photo: replace with a real one -->
-          <img src="/images/${s.img}" alt="${attr(s.imgAlt)}" width="896" height="1200" fetchpriority="high">${s.price ? `
-          <a class="sv-hero__price" href="#price"><b>${typo(s.price[0], { glue: false })}</b><span>${typo(s.price[1])}</span></a>` : ''}
+          </div>${s.trauma ? '' : `
+          <nav class="sv-also" aria-label="Інші послуги" data-in="5">
+            <span>Також видаляємо</span>
+            <ul>
+${SERVICES.filter((x) => x !== s && !x.trauma).map((x) => `              <li><a href="${url(x)}">${typo(SHORT_NAME[x.slug], { glue: false })}</a></li>`).join('\n')}
+            </ul>
+          </nav>`}
         </div>
       </div>
     </section>
