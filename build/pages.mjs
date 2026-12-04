@@ -276,17 +276,16 @@ ${form.replace(/^ {2}/gm, '')}
 
 // ── About
 const TEAM = [
-  ['Ярослав Вінніченко', 'Керівник центру, автор методики безпечного видалення'],
-  ['Марина Ларіна', 'Співзасновниця центру, співавторка системи ULTRA REMOVER'],
-  ['Світлана Краснопольська', 'Фахівчиня з видалення'],
-  ['Вікторія Фоменко', 'Фахівчиня з видалення'],
-  ['Вікторія Алексєєва', 'Фахівчиня з видалення'],
+  ['Ярослав Вінніченко', 'Керівник центру, автор методики безпечного видалення', 'vinnichenko'],
+  ['Марина Ларіна', 'Співзасновниця центру, співавторка системи ULTRA REMOVER', 'larina'],
+  ['Світлана Краснопольська', 'Фахівчиня з видалення', 'krasnopolska'],
+  ['Вікторія Фоменко', 'Фахівчиня з видалення', 'fomenko'],
+  ['Вікторія Алексєєва', 'Фахівчиня з видалення', 'alekseeva'],
 ];
 // Photo slot: a labelled placeholder now; pass src later to show the real photo
 const photo = (label, cls = '', src = '') => src
   ? `<figure class="ph ${cls} ph--real" data-reveal><img src="${src}" alt="${attr(label)}" loading="lazy"></figure>`
   : `<!-- Photo placeholder: ${label} --><figure class="ph ${cls}" data-reveal><img class="ph__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><figcaption>${typo(label)}</figcaption></figure>`;
-const initials = (n) => n.split(' ').map((w) => w[0]).join('');
 const aboutPage = () => {
   const cta = absolutize(between(home, '    <!-- ============ CTA STRIP ============ -->', '    <!-- ============ ABOUT ============ -->')).replaceAll('href="#contact-form"', 'href="#contact-form"');
   const contact = contacts.replace(/(<h2 class="h2" id="contacts-title">)[\s\S]*?(<\/h2>)/, `$1${accent(['Запис на консультацію', 'у Львові та Харкові'], true)}$2`);
@@ -312,7 +311,9 @@ ${crumbs([['Головна', '/'], ['Про нас', '/pro-nas/']])}
             </div>
           </div>
         </div>
-        ${photo('Спільне фото команди центру', 'ph--hero')}
+        <figure class="team-stage" data-reveal>
+          <img src="/images/team/team-1200.webp" srcset="/images/team/team-1200.webp 1200w, /images/team/team-2400.webp 2400w" sizes="(min-width: 1280px) 1200px, 100vw" width="2400" height="1404" alt="Команда Центру 10/64: Вікторія Фоменко, Світлана Краснопольська, Ярослав Вінніченко, Марина Ларіна, Вікторія Алексєєва" fetchpriority="high">
+        </figure>
       </div>
     </section>
 
@@ -376,10 +377,9 @@ ${['Вхід до центру', 'Зона очікування', 'Кабіне�
           <div data-reveal><h2 class="h2" id="team-title">${accent(['Команда', 'центру'])}</h2></div>
           <div class="head__aside" data-reveal><p class="lead">${typo('Кожен фахівець має медичну освіту, пройшов внутрішнє навчання і тестування, а практичний досвід вимірюється тисячами процедур.')}</p></div>
         </div>
-        <!-- Placeholders: team photos and short bios will be added -->
         <ul class="team">
-${TEAM.map(([n, r]) => `          <li class="member" data-reveal>
-            <div class="member__photo" aria-hidden="true"><span>${initials(n)}</span></div>
+${TEAM.map(([n, r, slug]) => `          <li class="member" data-reveal>
+            <div class="member__photo"><img src="/images/team/${slug}.webp" width="640" height="800" alt="${attr(n)}, Центр 10/64" loading="lazy" decoding="async"></div>
             <p class="member__name">${typo(n, { glue: false })}</p>
             <p class="member__role">${typo(r)}</p>
           </li>`).join('\n')}

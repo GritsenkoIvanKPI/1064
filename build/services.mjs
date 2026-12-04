@@ -167,7 +167,7 @@ const cta = (s) => `
 `;
 
 const realCard = (n) => {
-  const k = `brovy-${String(n).padStart(2, '0')}-640`;
+  const k = typeof n === 'string' ? `${n}-640` : `brovy-${String(n).padStart(2, '0')}-640`;
   const fig = [...keysy.matchAll(/<figure class="result"[\s\S]*?<\/figure>/g)].map((m) => m[0]).find((f) => f.includes(k));
   if (!fig) throw new Error('No case ' + n);
   return fig.replace(/sizes="[^"]*"/, 'sizes="(min-width: 1100px) 24vw, (min-width: 600px) 46vw, 80vw"');
@@ -183,8 +183,8 @@ const cases = (s) => `
         <div class="head">
           <div data-reveal><h2 class="h2" id="results-title">${accent(s.cases.h2, true)}</h2></div>
           <div class="head__aside" data-reveal>
-            <p class="lead">${typo(s.cases.lead)}</p>${s.trauma ? '' : `
-            <a class="link link--btn" href="/keysy/${s.cases.real ? '#' + s.cat : ''}">${s.cases.real ? 'Усі кейси брів' : 'Усі&nbsp;кейси'}</a>`}
+            <p class="lead">${typo(s.cases.lead)}</p>${s.trauma && !s.cases.real ? '' : `
+            <a class="link link--btn" href="/keysy/${s.cases.real ? '#' + s.cat : ''}">${s.cases.all || (s.cases.real ? 'Усі кейси брів' : 'Усі&nbsp;кейси')}</a>`}
           </div>
         </div>
         <div class="results-strip${s.cases.ph?.length === 3 ? ' results-strip--3' : ''}" data-gallery data-reveal>
