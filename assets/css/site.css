@@ -1300,13 +1300,6 @@ figure, blockquote { margin: 0; }
 .sv-hero [data-in="4"] { animation-delay: .28s; }
 .sv-hero [data-in="5"] { animation-delay: .4s; }
 
-/* Other services: quiet text links */
-.sv-also { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); font-size: 15px; color: var(--muted); }
-.sv-also ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
-.sv-also a { position: relative; display: inline-block; padding: 10px 0; color: var(--ink); transition: opacity .2s var(--ease); }
-.sv-also a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
-.sv-also a:hover::after, .sv-also a:focus-visible::after { transform: scaleX(1); }
-.sv-also a:active { opacity: .6; }
 
 /* Photo */
 .sv-hero__media { position: relative; overflow: hidden; background: var(--surface-2); isolation: isolate; box-shadow: none; border-radius: 0; aspect-ratio: auto; min-height: 0; }
@@ -1325,7 +1318,6 @@ figure, blockquote { margin: 0; }
   .sv-hero__media { order: 2; height: min(72vw, 520px); border-radius: 0 0 var(--r-lg) var(--r-lg); }
   .sv-hero__media img { object-position: center 40%; }
   .sv-hero__main { padding-bottom: var(--s-6); }
-  .sv-also { margin-top: var(--s-6); }
 }
 /* Desktop: photo fills the right side from the top of the screen */
 @media (min-width: 900px) {
@@ -1337,10 +1329,6 @@ figure, blockquote { margin: 0; }
 }
 @media (min-width: 1600px) { .sv-hero__media { width: calc(50vw - 720px + 1440px * .42); } }
 @media (prefers-reduced-motion: reduce) { .sv-hero [data-in] { opacity: 1; transform: none; animation: none; } }
-.sv-also ul { gap: 0 var(--s-2); }
-.sv-also a { min-width: 44px; padding: 10px 6px; text-align: center; }
-.sv-also a::after { left: 6px; right: 6px; }
-.sv-also span { margin-right: -2px; }
 @media (min-width: 900px) { .page-trauma .sv-hero .h1 { font-size: clamp(36px, 4.4vw, 70px); } }
 /* About hero: heading left, intro and actions right */
 .ab-hero { display: grid; gap: var(--s-5); }

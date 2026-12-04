@@ -16,7 +16,6 @@ const header = (s) => {
   return h;
 };
 
-const SHORT_NAME = { 'vydalennya-tatuyuvan': 'Татуювання', 'vydalennya-tatuazhu-briv': 'Брови', 'vydalennya-tatuazhu-gub': 'Губи', 'vydalennya-tatuazhu-povik': 'Повіки', 'vydalennya-travmatychnyh-tatuyuvan': 'Травматичні тату' };
 const hero = (s) => `    <!-- ============ HERO ============ -->
     <section class="sv-hero" aria-labelledby="page-title">
       <div class="sv-hero__media">
@@ -41,13 +40,7 @@ const hero = (s) => `    <!-- ============ HERO ============ -->
             <a class="link link--btn" href="#initiative">Про&nbsp;ініціативу</a>`
     : `<a class="btn" href="#contact-form">Записатися на&nbsp;консультацію ${ARROW}</a>
             <a class="link link--btn" href="#price">Дізнатися&nbsp;ціну</a>`}
-          </div>${s.trauma ? '' : `
-          <nav class="sv-also" aria-label="Інші послуги" data-in="5">
-            <span>Також видаляємо</span>
-            <ul>
-${SERVICES.filter((x) => x !== s && !x.trauma).map((x) => `              <li><a href="${url(x)}">${typo(SHORT_NAME[x.slug], { glue: false })}</a></li>`).join('\n')}
-            </ul>
-          </nav>`}
+          </div>
         </div>
       </div>
     </section>
