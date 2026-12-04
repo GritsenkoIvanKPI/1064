@@ -311,9 +311,7 @@ ${crumbs([['Головна', '/'], ['Про нас', '/pro-nas/']])}
             </div>
           </div>
         </div>
-        <figure class="team-stage" data-reveal>
-          <img src="/images/team/team-1200.webp" srcset="/images/team/team-1200.webp 1200w, /images/team/team-2400.webp 2400w" sizes="(min-width: 1280px) 1200px, 100vw" width="2400" height="1404" alt="Команда Центру 10/64: Вікторія Фоменко, Світлана Краснопольська, Ярослав Вінніченко, Марина Ларіна, Вікторія Алексєєва" fetchpriority="high">
-        </figure>
+        ${photo('Спільне фото команди центру', 'ph--hero')}
       </div>
     </section>
 
