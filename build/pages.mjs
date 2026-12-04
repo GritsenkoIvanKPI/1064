@@ -207,7 +207,6 @@ ${POSTS.map(postCard).join('\n')}
 
 // ── Contacts
 const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&amp;query=${enc(q)}`;
-const wazeUrl = (q) => `https://waze.com/ul?q=${enc(q)}&amp;navigate=yes`;
 const form = absolutize(between(home, '          <form class="form" id="contact-form"', '        </div>\n      </div>\n    </section>\n  </main>'));
 const contactsPage = () => shell({
   path: '/kontakty/', current: '/kontakty/', formHere: true,
@@ -243,14 +242,11 @@ ${LOCS.map((l, i) => `        <article class="place" data-reveal>
             </dl>
             <div class="place__btns">
               <a class="btn" href="${mapsUrl(l.q)}" target="_blank" rel="noopener">Google Maps ${ARROW}</a>
-              <a class="btn btn--ghost" href="${wazeUrl(l.q)}" target="_blank" rel="noopener">Waze</a>
               <button class="btn btn--ghost" type="button" data-copy="${attr(l.q)}">Скопіювати адресу</button>
             </div>
           </div>
           <div class="place__media">
             <iframe class="place__map" title="Мапа: Центр 10/64, ${attr(l.city)}" src="https://www.google.com/maps?q=${enc(l.q)}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            <!-- Placeholder: photo of the entrance -->
-            <div class="place__photo"><img src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><span>Фото входу додамо незабаром</span></div>
           </div>
         </article>`).join('\n')}
       </div>

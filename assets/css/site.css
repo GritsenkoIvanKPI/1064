@@ -1168,10 +1168,8 @@ figure, blockquote { margin: 0; }
 .place__dl dt { font-size: 13px; font-weight: 500; color: var(--brand-deep); }
 .place__dl dd { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
 .place__btns { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.place__media { display: grid; gap: var(--s-3); grid-template-rows: minmax(260px, 1fr) auto; }
+.place__media { display: grid; grid-template-rows: minmax(260px, 1fr); }
 .place__map { width: 100%; height: 100%; min-height: 260px; border: 0; border-radius: var(--r-md); background: var(--surface-2); filter: saturate(.75) sepia(.08); }
-.place__photo { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-md); border: 1px dashed rgba(36,35,33,.2); font-size: 14px; color: var(--muted); }
-.place__photo img { width: 36px; opacity: .45; }
 @media (min-width: 1000px) { .place { grid-template-columns: 1fr 1.1fr; gap: var(--s-8); } }
 .contact__tips-title { margin: var(--s-6) 0 var(--s-3); font-size: clamp(20px, 1.8vw, 24px); }
 .contact .contact__info .lead { margin-top: var(--s-4); max-width: 460px; }
