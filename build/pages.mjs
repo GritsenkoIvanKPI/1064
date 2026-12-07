@@ -89,7 +89,7 @@ const ORG = { '@type': 'MedicalBusiness', '@id': SITE + '/#org', name: 'Цент
 // ── Blog: article body
 const slugify = (t) => t.toLowerCase().replace(/[«»"’'?:,.—–]/g, '').trim().replace(/\s+/g, '-');
 const realFig = (n) => {
-  const f = [...keysy.matchAll(/<figure class="result"[\s\S]*?<\/figure>/g)].map((m) => m[0]).find((x) => x.includes(`brovy-${String(n).padStart(2, '0')}-640`));
+  const f = [...keysy.matchAll(/<figure class="result"[\s\S]*?<\/figure>/g)].map((m) => m[0]).find((x) => x.includes(typeof n === 'string' ? `${n}-640` : `brovy-${String(n).padStart(2, '0')}-640`));
   return f.replace(/sizes="[^"]*"/, 'sizes="(min-width: 900px) 680px, 100vw"').replace('<figure class="result"', '<figure class="result post__fig" data-gallery');
 };
 const renderBody = (blocks) => blocks.map(([t, v, v2]) => {
