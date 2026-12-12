@@ -10,10 +10,10 @@ const TODAY = '2026-12-03';
 const PHONE = '+380&nbsp;50&nbsp;540&nbsp;0785';
 const FORM_URL = '/kontakty/#contact-form';
 const LOCS = [
-  { city: 'Львів', addr: 'просп. В’ячеслава Чорновола, 67в', q: 'просп. Чорновола 67в, Львів',
+  { id: 'lviv', city: 'Львів', addr: 'просп. В’ячеслава Чорновола, 67в', q: 'просп. Чорновола 67в, Львів',
     way: 'У дворі за ТЦ «Інтерсіті», навпроти дитячого майданчика.',
     park: 'Поруч є місця для паркування на вулицях Окуневського, Панча, Кошиця, а також платний паркінг біля ТЦ «Арсен».' },
-  { city: 'Харків', addr: 'вул. Миколаївська, 4 (колишня Короленка)', q: 'вул. Миколаївська 4, Харків',
+  { id: 'kharkiv', city: 'Харків', addr: 'вул. Миколаївська, 4 (колишня Короленка)', q: 'вул. Миколаївська 4, Харків',
     way: 'Прямо біля станції метро «Майдан Конституції» та ТРЦ Nikolsky.',
     park: 'Паркуватися зручно на парковці ТРЦ Nikolsky, на Майдані Конституції або в провулку Слюсарному.' },
 ];
@@ -220,42 +220,27 @@ const contactsPage = () => shell({
   body: `    <section class="page-hero" aria-labelledby="page-title">
       <div class="container">
 ${crumbs([['Головна', '/'], ['Контакти', '/kontakty/']])}
-        <h1 class="h1" id="page-title">${accent(['Контакти', 'у Львові та Харкові'], true)}</h1>
-        <p class="lead">${typo('Два центри з однаковими цінами та протоколами. Зателефонуйте, напишіть або надішліть фото — фахівець підкаже метод і вартість ще до візиту.')}</p>
-        <div class="reach">
-          <a class="contact__big" href="tel:+380505400785">${PHONE}</a>
-          <a class="btn btn--ghost" href="${IG}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg> Instagram @laser_1064</a>
-        </div>
-        <div class="chat">
-          <p class="chat__label">Написати адміністратору</p>
-          <div class="chat__btns">
-            <a class="btn btn--ghost chat__btn" href="https://t.me/+380505400785" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg> Telegram</a>
-            <a class="btn btn--ghost chat__btn" href="viber://chat?number=%2B380505400785"><svg class="ico" aria-hidden="true"><use href="#i-viber"/></svg> Viber</a>
+        <div class="kt-hero">
+          <div class="kt-hero__intro">
+            <h1 class="h1" id="page-title">${accent(['Контакти', 'у Львові та Харкові'], true)}</h1>
+            <p class="lead">${typo('Два центри з однаковими цінами та протоколами. Зателефонуйте, напишіть або надішліть фото — фахівець підкаже метод і вартість ще до візиту.')}</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section places" aria-label="Адреси центрів">
-      <div class="container places__grid">
-${LOCS.map((l, i) => `        <article class="place" data-reveal>
-          <div class="place__info">
-            <h2 class="place__city">${l.city}</h2>
-            <address>${typo(l.addr)}</address>
-            <dl class="place__dl">
-              <div><dt>Як знайти</dt><dd>${typo(l.way)}</dd></div>
-              <div><dt>Паркування</dt><dd>${typo(l.park)}</dd></div>
-              <div><dt>Телефон</dt><dd><a class="inline-link" href="tel:+380505400785">${PHONE}</a></dd></div>
-            </dl>
-            <div class="place__btns">
-              <a class="btn" href="${mapsUrl(l.q)}" target="_blank" rel="noopener">Google Maps ${ARROW}</a>
-              <button class="btn btn--ghost" type="button" data-copy="${attr(l.q)}">Скопіювати адресу</button>
+          <div class="kt-card">
+            <p class="kt-card__label">Телефон обох центрів</p>
+            <a class="contact__big kt-card__phone" href="tel:+380505400785">${PHONE}</a>
+            <div class="chat">
+              <p class="chat__label">Написати адміністратору</p>
+              <div class="chat__btns">
+                <a class="btn btn--ghost chat__btn" href="https://t.me/+380505400785" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg> Telegram</a>
+                <a class="btn btn--ghost chat__btn" href="viber://chat?number=%2B380505400785"><svg class="ico" aria-hidden="true"><use href="#i-viber"/></svg> Viber</a>
+                <a class="btn btn--ghost chat__btn" href="${IG}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg> Instagram</a>
+              </div>
             </div>
+            <ul class="kt-card__places">
+${LOCS.map((l) => `              <li><a href="#${l.id}"><b>${l.city}</b><span>${typo(l.addr)}</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`).join('\n')}
+            </ul>
           </div>
-          <div class="place__media">
-            <iframe class="place__map" title="Мапа: Центр 10/64, ${attr(l.city)}" src="https://www.google.com/maps?q=${enc(l.q)}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
-        </article>`).join('\n')}
+        </div>
       </div>
     </section>
 
@@ -273,6 +258,29 @@ ${LOCS.map((l, i) => `        <article class="place" data-reveal>
           </ul>
         </div>
 ${form.replace(/^ {2}/gm, '')}
+      </div>
+    </section>
+
+    <section class="section places" aria-label="Адреси центрів">
+      <div class="container places__grid">
+${LOCS.map((l, i) => `        <article class="place" id="${l.id}" data-reveal>
+          <div class="place__info">
+            <h2 class="place__city">${l.city}</h2>
+            <address>${typo(l.addr)}</address>
+            <dl class="place__dl">
+              <div><dt>Як знайти</dt><dd>${typo(l.way)}</dd></div>
+              <div><dt>Паркування</dt><dd>${typo(l.park)}</dd></div>
+              <div><dt>Телефон</dt><dd><a class="inline-link" href="tel:+380505400785">${PHONE}</a></dd></div>
+            </dl>
+            <div class="place__btns">
+              <a class="btn" href="${mapsUrl(l.q)}" target="_blank" rel="noopener">Google Maps ${ARROW}</a>
+              <button class="btn btn--ghost" type="button" data-copy="${attr(l.q)}">Скопіювати адресу</button>
+            </div>
+          </div>
+          <div class="place__media">
+            <iframe class="place__map" title="Мапа: Центр 10/64, ${attr(l.city)}" src="https://www.google.com/maps?q=${enc(l.q)}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </article>`).join('\n')}
       </div>
     </section>
 ` });

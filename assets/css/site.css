@@ -1235,6 +1235,37 @@ figure, blockquote { margin: 0; }
 /* ============ CONTACTS PAGE ============ */
 .reach { margin-top: var(--s-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
 .reach .btn .ico { width: 18px; height: 18px; }
+/* Contacts hero: intro on the left, contact card on the right */
+.kt-hero { display: grid; gap: var(--s-6); align-items: center; }
+.kt-hero > * { min-width: 0; }
+.kt-card {
+  display: grid; gap: var(--s-4); padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-lg);
+  background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-2);
+}
+.kt-card__label { font-size: 14px; color: var(--muted); }
+.kt-card__phone { justify-self: start; margin-top: calc(var(--s-2) * -1); }
+.page-hero .kt-card .chat { margin-top: 0; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.kt-card .chat__btns { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+.kt-card .chat__btn { min-width: 0; padding: 0 12px; }
+.kt-card__places { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.kt-card__places li + li { border-top: 1px solid var(--line); }
+.kt-card__places a { display: grid; grid-template-columns: 4.5em 1fr auto; align-items: center; gap: var(--s-3); padding: 14px 0; font-size: 15px; line-height: 1.45; }
+.kt-card__places b { font-weight: 500; }
+.kt-card__places span { color: var(--ink-2); }
+.kt-card__places .ico { width: 14px; height: 14px; color: var(--brand-deep); transform: rotate(90deg); transition: transform .45s var(--ease-spring); }
+.kt-card__places a:hover .ico { transform: rotate(90deg) translate(3px, -3px); }
+.kt-card__places a:hover span { color: var(--ink); }
+.kt-card__places a:active { opacity: .7; }
+.kt-card__places a:focus-visible { outline-offset: 2px; }
+.place { scroll-margin-top: 100px; }
+@media (min-width: 1000px) {
+  .kt-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: var(--s-8); }
+  .kt-hero .lead { max-width: 560px; }
+}
+@media (max-width: 479px) {
+  .kt-card .chat__btns { grid-template-columns: 1fr 1fr; }
+  .kt-card .chat__btn:last-child { grid-column: 1 / -1; }
+}
 .places { padding-top: 0; }
 .places__grid { display: grid; gap: var(--s-5); }
 .place { display: grid; gap: var(--s-5); padding: clamp(20px, 3vw, 40px); border-radius: var(--r-lg); background: var(--surface); }
