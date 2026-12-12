@@ -1618,3 +1618,43 @@ figure, blockquote { margin: 0; }
 @media (max-width: 899px) { .cases-slider__bar { padding-right: 76px; } }
 /* Keep the arrows clear of the corner buttons (call + Telegram) where the container reaches them */
 @media (min-width: 900px) and (max-width: 1599px) { .cases-slider__bar { padding-right: 72px; } }
+
+/* ============ HOMEPAGE PRICES ============ */
+.prices__grid { display: grid; gap: var(--s-5); align-items: start; }
+.prices__card {
+  padding: clamp(20px, 2.6vw, 36px); border-radius: var(--r-lg); background: var(--paper);
+  border: 1px solid var(--line); box-shadow: var(--shadow-1);
+}
+.prices__table { width: 100%; border-collapse: collapse; }
+.prices__table caption { text-align: left; padding-bottom: var(--s-4); }
+.prices__group { display: block; font-family: var(--f-display); font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
+.prices__cols { display: flex; justify-content: space-between; margin-top: var(--s-4); font-size: 13px; letter-spacing: .02em; color: var(--muted); }
+.prices__table th, .prices__table td { padding: 18px 0; border-top: 1px solid var(--line); vertical-align: middle; font-weight: 400; }
+.prices__table th { text-align: left; padding-right: var(--s-4); font-size: 17px; font-weight: 500; line-height: 1.35; }
+.prices__table th a { color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease); }
+.prices__table th a:hover { background-size: 100% 1px; }
+.prices__table th a:active { opacity: .6; }
+.prices__table th small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--muted); }
+.prices__table td { text-align: right; white-space: nowrap; font-family: var(--f-display); font-size: clamp(24px, 2.2vw, 32px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.prices__table tr:last-child th, .prices__table tr:last-child td { padding-bottom: 4px; }
+/* Tattoo card: dark, to separate the two groups at a glance */
+.prices__card--tat { background: radial-gradient(120% 80% at 100% 0%, rgba(205, 161, 118, .14) 0%, rgba(205, 161, 118, 0) 60%), var(--dark-2); border-color: transparent; box-shadow: var(--shadow-2); }
+.prices__card--tat .prices__group, .prices__card--tat .prices__table td, .prices__card--tat .prices__table th a { color: #fff; }
+.prices__card--tat .prices__cols, .prices__card--tat .prices__table th small { color: rgba(255, 255, 255, .62); }
+.prices__card--tat .prices__table th, .prices__card--tat .prices__table td { border-top-color: var(--line-light); }
+.prices__card--tat .prices__table td { color: var(--brand-light); }
+.prices__side { display: grid; gap: var(--s-5); align-content: start; }
+.prices__foot { display: grid; gap: var(--s-4); justify-items: start; padding: var(--s-2) var(--s-1) 0; }
+.prices__note { display: flex; gap: var(--s-3); align-items: flex-start; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 640px; }
+.prices__note .ico { flex: none; width: 24px; height: 24px; color: var(--brand-deep); margin-top: 1px; }
+@media (min-width: 900px) {
+  .prices__grid { grid-template-columns: 1.1fr 1fr; }
+  .prices__side { height: 100%; }
+  .prices__foot { align-self: end; }
+}
+@media (max-width: 639px) {
+  .prices__table th { font-size: 16px; }
+  .prices__table th small { font-size: 13px; }
+  .prices__table td { font-size: 22px; }
+  .prices__foot .btn { width: 100%; white-space: normal; text-align: center; padding-block: 14px; line-height: 1.3; }
+}
