@@ -34,6 +34,40 @@ export const absolutize = (s) => s
   .replace(/(src|href|poster)="(assets|images)\//g, '$1="/$2/')
   .replaceAll('href="favicon.svg"', 'href="/favicon.svg"');
 export const ARROW = '<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>';
+
+// Cases carousel (homepage + service pages). figs: <figure class="result"> strings from /keysy/ (12-space indent).
+// Behaviour: site.js [data-cases-slider]. pad = indent of the slider wrapper.
+export const casesSlider = (figs, { label = 'Кейси до і після: гортайте вбік', pad = '        ' } = {}) => {
+  const items = figs.map((f) => f
+    .replace(/sizes="[^"]*"/, 'sizes="(min-width: 1100px) 300px, (min-width: 600px) 42vw, 80vw"')
+    .replace(/^ {12}/gm, pad + '    ')).join('\n');
+  return `${pad}<div class="cases-slider" data-cases-slider>
+${pad}  <div class="results-strip results-strip--carousel" data-gallery data-cases-track tabindex="0" aria-label="${label}">
+${items}
+${pad}  </div>
+${pad}  <div class="cases-slider__bar">
+${pad}    <span class="cases-slider__count" data-cases-count aria-live="polite">1–${Math.min(4, figs.length)} / ${figs.length}</span>
+${pad}    <div class="cases-slider__progress" aria-hidden="true"><span data-cases-progress></span></div>
+${pad}    <div class="arrows">
+${pad}      <button class="arrow" type="button" data-cases-prev aria-label="Попередні кейси"><svg><use href="#i-left"/></svg></button>
+${pad}      <button class="arrow arrow--next" type="button" data-cases-next aria-label="Наступні кейси"><svg><use href="#i-right"/></svg></button>
+${pad}    </div>
+${pad}  </div>
+${pad}</div>`;
+};
+export const keysyFigs = () => [...keysy.matchAll(/ {12}<figure class="result"[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+
+// One-field phone form (hero, CTA blocks). Behaviour lives in site.js ([data-phone-form]).
+export const phoneForm = ({ id, label, btn = '<span class="lbl">Записатись<span class="lbl-long"> на&nbsp;прийом</span></span>', cls = '', hero = false, pad = '' }) => `${pad}<form class="quick ${cls}" action="#" method="post" novalidate data-phone-form${hero ? ' data-hero-form' : ''}>
+${pad}  <label class="quick__label" for="${id}">${label}</label>
+${pad}  <div class="quick__row">
+${pad}    <input id="${id}" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 __ ___ ____" maxlength="19" required aria-describedby="${id}-err">
+${pad}    <button class="btn quick__btn" type="submit">${btn} ${ARROW}</button>
+${pad}  </div>
+${pad}  <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+${pad}  <p class="quick__err" id="${id}-err">Перевірте номер, наприклад: +380&nbsp;50&nbsp;123&nbsp;4567</p>
+${pad}  <p class="quick__ok" role="status" tabindex="-1"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Дякуємо! Адміністратор зателефонує вам найближчим&nbsp;часом.</span></p>
+${pad}</form>`;
 export const IG = 'https://www.instagram.com/laser_1064/';
 export const FB = 'https://www.facebook.com/share/1GKnPqbqLh/';
 // Google Maps reviews per city (Lviv: search link until the direct place link is provided)

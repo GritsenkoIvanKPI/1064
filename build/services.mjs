@@ -4,7 +4,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { SERVICES } from './services-data.mjs';
 
-import { root, SITE, home, keysy, between, esc, typo, attr, accent, plain, absolutize, ARROW, IG, GOOGLE_KH, GOOGLE_LV, top, contacts, footer } from './lib.mjs';
+import { root, SITE, home, keysy, between, esc, typo, attr, accent, plain, absolutize, ARROW, phoneForm, casesSlider, keysyFigs, IG, GOOGLE_KH, GOOGLE_LV, top, contacts, footer } from './lib.mjs';
 
 const url = (s) => `/poslugy/${s.slug}/`;
 
@@ -34,12 +34,14 @@ const hero = (s) => `    <!-- ============ HERO ============ -->
           </nav>
           <h1 class="h1" id="page-title" data-in="2">${accent(s.h1, true)}</h1>
           <p class="lead" data-in="3">${typo(s.sub)}</p>
-          <div class="sv-ctas" data-in="4">
+${s.trauma ? '' : `          <div class="sv-quick" data-in="4">
+${phoneForm({ id: 'sv-phone', label: 'Залиште номер&nbsp;— адміністратор передзвонить, підкаже ціну і&nbsp;запише на&nbsp;зручний&nbsp;час', cls: 'quick--light', hero: true, pad: '            ' })}
+          </div>
+`}          <div class="sv-ctas" data-in="${s.trauma ? 4 : 5}">
             ${s.trauma
     ? `<a class="btn" href="#contact-form">Подати заявку ${ARROW}</a>
             <a class="link link--btn" href="#initiative">Про&nbsp;ініціативу</a>`
-    : `<a class="btn" href="#contact-form"><span class="lbl">Записатись<span class="lbl-long"> на&nbsp;прийом</span></span> ${ARROW}</a>
-            <a class="link link--btn" href="#price">Дізнатися&nbsp;ціну</a>`}
+    : `<a class="link link--btn" href="#price">Дізнатися&nbsp;ціну</a>`}
           </div>
         </div>
       </div>
@@ -159,11 +161,14 @@ const cta = (s) => `
     </section>
 `;
 
-const realCard = (n) => {
-  const k = typeof n === 'string' ? `${n}-640` : `brovy-${String(n).padStart(2, '0')}-640`;
-  const fig = [...keysy.matchAll(/<figure class="result"[\s\S]*?<\/figure>/g)].map((m) => m[0]).find((f) => f.includes(k));
-  if (!fig) throw new Error('No case ' + n);
-  return fig.replace(/sizes="[^"]*"/, 'sizes="(min-width: 1100px) 24vw, (min-width: 600px) 46vw, 80vw"');
+// Only this service's cases: the hand-picked ones first, then the rest of the category in /keysy/ order
+const serviceSlider = (s) => {
+  const key = (n) => (typeof n === 'string' ? n : `brovy-${String(n).padStart(2, '0')}`) + '-640';
+  const all = keysyFigs().filter((f) => f.includes(`data-cat="${s.cat}"`));
+  const picked = s.cases.real.map((n) => all.find((f) => f.includes(key(n)))).filter(Boolean);
+  if (picked.length !== s.cases.real.length) throw new Error('Missing featured case for ' + s.slug);
+  const figs = [...picked, ...all.filter((f) => !picked.includes(f))];
+  return casesSlider(figs, { label: `${plain(s.cases.h2.join(' '))}: гортайте вбік`, pad: '          ' });
 };
 const phCard = ([t, d]) => `          <figure class="result result--ph">
             <div class="result__media"><!-- Placeholder: real before/after photo --><img class="result__mark" src="/assets/logo-mark.svg" alt="" width="122" height="104" loading="lazy"><span>Фото до&nbsp;і&nbsp;після додамо&nbsp;незабаром</span></div>
@@ -180,9 +185,11 @@ const cases = (s) => `
             <a class="link link--btn" href="/keysy/${s.cases.real ? '#' + s.cat : ''}">${s.cases.all || (s.cases.real ? 'Усі кейси брів' : 'Усі&nbsp;кейси')}</a>`}
           </div>
         </div>
-        <div class="results-strip${s.cases.ph?.length === 3 ? ' results-strip--3' : ''}" data-gallery data-reveal>
-${s.cases.real ? s.cases.real.map(realCard).map((c) => '          ' + c).join('\n') : s.cases.ph.map(phCard).join('\n')}
-        </div>
+${s.cases.real ? `        <div data-reveal>
+${serviceSlider(s)}
+        </div>` : `        <div class="results-strip${s.cases.ph?.length === 3 ? ' results-strip--3' : ''}" data-gallery data-reveal>
+${s.cases.ph.map(phCard).join('\n')}
+        </div>`}
       </div>
     </section>
 `;
@@ -219,10 +226,10 @@ const cta2 = () => `
     <!-- ============ CTA 2 ============ -->
     <section class="container cta-section" aria-label="Зв'язок із центром">
       <div class="call" data-reveal>
-        <p class="call__title">${typo('Зручніше поговорити? Зателефонуйте, і ми відповімо на запитання про вашу ситуацію.')}</p>
-        <div class="call__side">
-          <a class="contact__big" href="tel:+380505400785">+380&nbsp;50&nbsp;540&nbsp;0785</a>
-          <a class="btn btn--ghost" href="${IG}" target="_blank" rel="noopener">Написати в&nbsp;Instagram</a>
+        <p class="call__title">${typo('Зручніше поговорити? Залиште номер, і ми передзвонимо та відповімо на запитання про вашу ситуацію.')}</p>
+        <div class="call__side call__side--form">
+${phoneForm({ id: 'call-phone', label: 'Ваш номер телефону', btn: 'Передзвоніть мені', cls: 'quick--light quick--bare', pad: '          ' })}
+          <p class="call__alt">Або телефонуйте: <a href="tel:+380505400785">+380&nbsp;50&nbsp;540&nbsp;0785</a> · <a href="${IG}" target="_blank" rel="noopener">Instagram</a></p>
         </div>
       </div>
     </section>

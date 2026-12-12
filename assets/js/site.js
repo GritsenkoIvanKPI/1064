@@ -287,6 +287,105 @@
     $$('a', toc).forEach(a => a.addEventListener('click', () => { if (!wide.matches) toc.open = false; }));
   }
 
+  /* ============ PHONE-ONLY FORMS: hero + callback card (backend to be connected) ============ */
+  const LEAD_KEY = '1064-lead';
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+  $$('[data-phone-form]').forEach((quick) => {
+    const tel = quick.phone;
+    const digits = () => tel.value.replace(/\D/g, '');
+    // +380 XX XXX XXXX as you type; other formats are left alone
+    const mask = () => {
+      let d = digits();
+      if (!d) { tel.value = ''; return; }
+      if (d.startsWith('0')) d = '38' + d;
+      if (d.startsWith('3800')) d = '380' + d.slice(4); // typed 050… after the +380 prefix
+      if (!d.startsWith('380')) return;
+      d = d.slice(0, 12);
+      const parts = ['+' + d.slice(0, 3), d.slice(3, 5), d.slice(5, 8), d.slice(8, 12)].filter(Boolean);
+      tel.value = parts.join(' ');
+    };
+    tel.addEventListener('focus', () => { if (!tel.value) tel.value = '+380 '; });
+    tel.addEventListener('blur', () => { if (digits() === '380') tel.value = ''; });
+    tel.addEventListener('input', (e) => {
+      quick.classList.remove('is-invalid'); tel.removeAttribute('aria-invalid');
+      if (e.inputType && e.inputType.startsWith('delete')) return;
+      mask();
+    });
+    quick.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (quick.website.value) return; // honeypot filled → bot
+      const d = digits(), n = d.length;
+      if (d.startsWith('380') ? n !== 12 : (n < 10 || n > 12)) {
+        quick.classList.add('is-invalid'); tel.setAttribute('aria-invalid', 'true'); tel.focus();
+        return;
+      }
+      quick.classList.add('is-sent');
+      quick.reset();
+      store.set(LEAD_KEY, String(Date.now()));
+      $('.quick__ok', quick).focus({ preventScroll: true });
+    });
+  });
+
+  /* ============ CALLBACK WIDGET: phone button + card ============ */
+  const cb = $('[data-callback]');
+  if (cb) {
+    const card = $('#cb-card', cb);
+    const toggle = $('[data-cb-toggle]', cb);
+    const DISMISS_KEY = '1064-cb-closed';
+    let closeTimer;
+    const isOpen = () => !card.hidden;
+    const open = (byUser) => {
+      clearTimeout(closeTimer);
+      card.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => cb.classList.add('is-open')));
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Закрити форму зворотного дзвінка');
+      // Focus the field only when the visitor asked for it, and never pop a phone keyboard unprompted
+      if (byUser && matchMedia('(hover: hover)').matches) setTimeout(() => { const f = $('input[type=tel]', card); if (f && !$('form.is-sent', card)) f.focus(); }, 120);
+    };
+    const close = (remember) => {
+      cb.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Замовити зворотний дзвінок');
+      closeTimer = setTimeout(() => { card.hidden = true; }, 320);
+      if (remember) store.set(DISMISS_KEY, String(Date.now()));
+    };
+    // Pages whose first screen already has a phone form: the button waits until that form is scrolled past
+    const heroForm = $('[data-hero-form]');
+    if (heroForm) {
+      const tuck = () => cb.classList.toggle('is-tucked', heroForm.getBoundingClientRect().bottom > 0 && !isOpen());
+      tuck(); addEventListener('scroll', tuck, { passive: true });
+    }
+    // Pages without their own booking form (cases, blog): «Записатись» opens this card instead of leaving the page
+    if (!$('#contact-form')) {
+      $$('.header .btn--cta, .mobile-menu .btn--block').forEach((a) => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (header && header.classList.contains('menu-open') && burger) burger.click();
+        cb.classList.remove('is-tucked');
+        open(true);
+      }));
+    }
+    toggle.addEventListener('click', () => (isOpen() ? close(true) : open(true)));
+    $('[data-cb-close]', cb).addEventListener('click', () => { close(true); toggle.focus(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { close(true); toggle.focus(); } });
+    document.addEventListener('pointerdown', (e) => { if (isOpen() && !cb.contains(e.target)) close(true); });
+
+    // Gentle nudge: once, after 20 s and only when the visitor has scrolled past the first screen.
+    // Skipped if they already left a number (30 days) or closed the card recently (3 days).
+    const recent = (k, days) => { const t = +store.get(k); return t && Date.now() - t < days * 864e5; };
+    if (!recent(LEAD_KEY, 30) && !recent(DISMISS_KEY, 3)) {
+      let timeUp = false, scrolled = false, shown = false;
+      const tryOpen = () => {
+        if (shown || !timeUp || !scrolled || isOpen()) return;
+        const busy = $('.header.menu-open') || $('dialog[open]') || (document.activeElement && document.activeElement.matches('input, textarea, select'));
+        if (busy) return;
+        shown = true; open(false);
+      };
+      setTimeout(() => { timeUp = true; tryOpen(); }, 20000);
+      addEventListener('scroll', () => { if (scrollY > innerHeight * .9) { scrolled = true; tryOpen(); } }, { passive: true });
+    }
+  }
+
   /* ============ CONTACT FORM (backend to be connected) ============ */
   const form = $('#contact-form');
   if (form) {

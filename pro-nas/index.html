@@ -520,6 +520,26 @@
 
   <!-- Telegram chat with the admin: floating button -->
   <a class="tg-fab" href="https://t.me/+380505400785" target="_blank" rel="noopener" aria-label="Написати адміністратору в Telegram"><svg aria-hidden="true" viewBox="0 0 240 240"><path d="M54.3 118.8c35-15.2 58.3-25.3 70-30.2 33.3-13.9 40.3-16.3 44.8-16.4 1 0 3.2.2 4.7 1.4 1.2 1 1.5 2.3 1.7 3.3s.4 3.1.2 4.7c-1.8 19-9.6 65.1-13.6 86.3-1.7 9-5 12-8.2 12.3-7 .6-12.3-4.6-19-9-10.6-6.9-16.5-11.2-26.8-18-11.9-7.8-4.2-12.1 2.6-19.1 1.8-1.8 32.5-29.8 33.1-32.3.1-.3.1-1.5-.6-2.1-.7-.6-1.7-.4-2.5-.2-1.1.2-17.9 11.4-50.6 33.5-4.8 3.3-9.1 4.9-13 4.8-4.3-.1-12.5-2.4-18.7-4.4-7.5-2.4-13.5-3.7-13-7.9.3-2.2 3.3-4.4 8.9-6.7z" fill="currentColor"/></svg></a>
+  <!-- Callback widget: phone button + card with a one-field form -->
+  <div class="cb" data-callback>
+    <div class="cb__card" id="cb-card" role="dialog" aria-labelledby="cb-title" hidden>
+      <button class="cb__close" type="button" aria-label="Закрити" data-cb-close><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <p class="cb__title" id="cb-title">Підкажемо, скільки сеансів знадобиться</p>
+      <p class="cb__text">Залиште номер&nbsp;— адміністратор передзвонить, відповість на&nbsp;запитання і&nbsp;запише на&nbsp;консультацію.</p>
+      <form class="quick quick--card" action="#" method="post" novalidate data-phone-form>
+        <label class="sr-only" for="cb-phone">Номер телефону</label>
+        <div class="quick__row">
+          <input id="cb-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 __ ___ ____" maxlength="19" required aria-describedby="cb-err">
+          <button class="btn btn--brand quick__btn" type="submit">Передзвоніть мені</button>
+        </div>
+        <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="quick__err" id="cb-err">Перевірте номер, наприклад: +380&nbsp;50&nbsp;123&nbsp;4567</p>
+        <p class="quick__ok" role="status" tabindex="-1"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Дякуємо! Адміністратор зателефонує вам найближчим&nbsp;часом.</span></p>
+      </form>
+    </div>
+    <button class="cb-fab" type="button" aria-expanded="false" aria-controls="cb-card" aria-label="Замовити зворотний дзвінок" data-cb-toggle><svg class="cb-fab__phone" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.6 4.2-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.2 1.6v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="cb-fab__x" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+
   <script src="/assets/js/site.js" defer></script>
 </body>
 </html>
