@@ -108,7 +108,8 @@ figure, blockquote { margin: 0; }
 .btn .ico { width: 14px; height: 14px; transition: transform .5s var(--ease-spring); }
 .btn:hover .ico { transform: translate(2px, -2px); }
 .btn--light { --b-bg: var(--paper); --b-fg: var(--ink); --b-bd: var(--paper); --b-hover: rgba(205,161,118,.22); }
-.btn--brand { --b-bg: var(--brand); --b-fg: var(--ink); --b-bd: var(--brand); --b-hover: rgba(255,255,255,.28); }
+/* Gold button with white text: a deeper gold so white text keeps 4.6:1 contrast (WCAG AA) */
+.btn--brand { --b-bg: #986C42; --b-fg: #fff; --b-bd: #986C42; --b-hover: rgba(20, 12, 4, .16); }
 .btn--ghost { --b-bg: transparent; --b-fg: var(--ink); --b-bd: var(--line); --b-hover: rgba(36,35,33,.06); }
 .btn--glass { --b-bg: rgba(255,255,255,.12); --b-fg: #fff; --b-bd: rgba(255,255,255,.32); --b-hover: rgba(255,255,255,.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .btn--block { width: 100%; }
