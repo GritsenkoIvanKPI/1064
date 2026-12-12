@@ -244,8 +244,18 @@ figure, blockquote { margin: 0; }
   .mobile-menu { padding-top: 96px; }
 }
 @media (min-width: 900px) { .header__call { display: none; } }
+/* Telegram chat with the admin: always in the header, on every screen size */
+@media (min-width: 900px) { .header__tg { display: grid; width: 40px; height: 40px; } }
+.header__tg svg { width: 19px; height: 19px; margin-left: -2px; }
 /* Very narrow phones: the CTA lives in the menu and across the page */
-@media (max-width: 369px) { .header .btn--cta { display: none; } }
+.header .logo { flex-shrink: 0; }
+/* Phones: logo + Telegram + call + CTA + menu must fit without squeezing the logo */
+@media (max-width: 429px) {
+  .header__actions { gap: 6px; }
+  .header .btn--cta { padding: 0 12px; }
+}
+/* Very narrow phones: the CTA lives in the menu and across the page */
+@media (max-width: 389px) { .header .btn--cta { display: none; } }
 
 .mobile-menu {
   position: fixed; inset: 0; z-index: 40; background: var(--bg); padding: 110px var(--gutter) var(--s-7);
@@ -583,6 +593,17 @@ figure, blockquote { margin: 0; }
   transition: border-color .25s var(--ease), background-color .25s var(--ease);
 }
 .field textarea { min-height: 112px; resize: vertical; }
+/* Service select: same surface as inputs, custom chevron */
+.select { position: relative; }
+.select select {
+  width: 100%; appearance: none; -webkit-appearance: none; border: 1px solid transparent; background: var(--surface); border-radius: var(--r-sm);
+  padding: 13px 44px 13px 14px; font: inherit; font-size: 16px; line-height: 1.4; color: var(--ink); cursor: pointer;
+  transition: border-color .25s var(--ease), background-color .25s var(--ease);
+}
+.select::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: translateY(-70%) rotate(45deg); pointer-events: none; transition: transform .3s var(--ease); }
+.select select:hover { border-color: var(--line); }
+.select select:focus-visible { outline: none; border-color: var(--brand); background: #fff; }
+.select select:active { background: #fff; }
 .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
 .field input:hover, .field textarea:hover { border-color: var(--line); }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--brand); background: #fff; }
@@ -637,7 +658,9 @@ figure, blockquote { margin: 0; }
   .booking { min-height: 380px; }
 }
 @media (max-width: 639px) {
-  .footer__col:nth-child(3) { grid-column: 1 / -1; }
+  /* services carry long names ("Видалення татуажу брів"): give them the full row */
+  .footer__grid { grid-template-columns: auto 1fr; column-gap: var(--s-6); }
+  .footer__col:nth-child(1) { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) {
   .booking { align-items: flex-start; min-height: 520px; }
@@ -1381,3 +1404,24 @@ figure, blockquote { margin: 0; }
 /* Mixed case strips: every tile 4:5, square collages sit centred, never cropped */
 .results-strip .result:not(.result--ph) .result__media { aspect-ratio: 4 / 5; background: var(--surface); }
 .results-strip .result:not(.result--ph) .result__media img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Chat with the admin: Telegram / Viber */
+.chat { display: grid; gap: var(--s-3); justify-items: start; }
+.chat__label { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.chat__btns { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chat__btn .ico { width: 18px; height: 18px; }
+.page-hero .chat { margin-top: var(--s-6); }
+@media (max-width: 767px) { .chat, .chat__btns { width: 100%; } .chat__btns { display: grid; grid-template-columns: 1fr 1fr; } }
+
+/* Reviews: one link per city */
+.reviews-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+@media (max-width: 767px) { .reviews-links { display: grid; gap: var(--s-2); } }
+@media (max-width: 359px) { .footer__grid { grid-template-columns: 1fr; } }
+
+/* Booking buttons: «Записатись на прийом» on desktop, «Записатись» on phones and tablets */
+@media (max-width: 899px) { .lbl-long { display: none; } }
+/* Small laptops: the long label needs room, so the phone shows as an icon */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .header .header__phone { display: none; }
+  .header .header__call { display: grid; width: 40px; height: 40px; }
+}

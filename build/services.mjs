@@ -4,15 +4,15 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { SERVICES } from './services-data.mjs';
 
-import { root, SITE, home, keysy, between, esc, typo, attr, accent, plain, absolutize, ARROW, IG, GOOGLE, top, contacts, footer } from './lib.mjs';
+import { root, SITE, home, keysy, between, esc, typo, attr, accent, plain, absolutize, ARROW, IG, GOOGLE_KH, GOOGLE_LV, top, contacts, footer } from './lib.mjs';
 
 const url = (s) => `/poslugy/${s.slug}/`;
 
 // ── Sections
 const header = (s) => {
   let h = top.replaceAll(`href="${url(s)}"`, `href="${url(s)}" aria-current="page"`);
-  if (s.trauma) h = h.replace('<a class="btn btn--cta" href="#contacts">Записатися</a>', '<a class="btn btn--cta" href="#contact-form">Подати&nbsp;заявку</a>')
-    .replace('href="#contacts">Записатися на&nbsp;консультацію</a>', 'href="#contact-form">Подати&nbsp;заявку</a>');
+  if (s.trauma) h = h.replace('<a class="btn btn--cta" href="#contacts"><span class="lbl">Записатись<span class="lbl-long"> на&nbsp;прийом</span></span></a>', '<a class="btn btn--cta" href="#contact-form">Подати&nbsp;заявку</a>')
+    .replace('href="#contacts"><span class="lbl">Записатись<span class="lbl-long"> на&nbsp;прийом</span></span></a>', 'href="#contact-form">Подати&nbsp;заявку</a>');
   return h;
 };
 
@@ -38,7 +38,7 @@ const hero = (s) => `    <!-- ============ HERO ============ -->
             ${s.trauma
     ? `<a class="btn" href="#contact-form">Подати заявку ${ARROW}</a>
             <a class="link link--btn" href="#initiative">Про&nbsp;ініціативу</a>`
-    : `<a class="btn" href="#contact-form">Записатися на&nbsp;консультацію ${ARROW}</a>
+    : `<a class="btn" href="#contact-form"><span class="lbl">Записатись<span class="lbl-long"> на&nbsp;прийом</span></span> ${ARROW}</a>
             <a class="link link--btn" href="#price">Дізнатися&nbsp;ціну</a>`}
           </div>
         </div>
@@ -221,7 +221,7 @@ const cta2 = () => `
       <div class="call" data-reveal>
         <p class="call__title">${typo('Зручніше поговорити? Зателефонуйте, і ми відповімо на запитання про вашу ситуацію.')}</p>
         <div class="call__side">
-          <a class="contact__big" href="tel:+380675400785">+380&nbsp;67&nbsp;540&nbsp;0785</a>
+          <a class="contact__big" href="tel:+380505400785">+380&nbsp;50&nbsp;540&nbsp;0785</a>
           <a class="btn btn--ghost" href="${IG}" target="_blank" rel="noopener">Написати в&nbsp;Instagram</a>
         </div>
       </div>
@@ -242,7 +242,12 @@ const reviews = (s) => `
           <div class="quote quote--ph">
             ${MARK}
             <p class="quote__text">${typo(s.reviewsPh || `Тут з’являться відгуки клієнтів із Google Карт про видалення ${s.gen}.`)}</p>${s.trauma ? '' : `
-            <div class="quote__foot"><a class="link link--btn" href="${GOOGLE}" target="_blank" rel="noopener">Читати відгуки на&nbsp;Google</a></div>`}
+            <div class="quote__foot">
+              <div class="reviews-links">
+                <a class="link link--btn" href="${GOOGLE_KH}" target="_blank" rel="noopener">Усі відгуки: Харків</a>
+                <a class="link link--btn" href="${GOOGLE_LV}" target="_blank" rel="noopener">Усі відгуки: Львів</a>
+              </div>
+            </div>`}
           </div>
         </div>
       </div>
@@ -358,7 +363,7 @@ const jsonld = (s) => JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Service', name: plain(s.h1.join(' ')), serviceType: s.name, description: s.desc, url: SITE + url(s),
-      provider: { '@type': 'MedicalBusiness', '@id': SITE + '/#org', name: 'Центр 10/64', telephone: '+380675400785', url: SITE + '/' },
+      provider: { '@type': 'MedicalBusiness', '@id': SITE + '/#org', name: 'Центр 10/64', telephone: '+380505400785', url: SITE + '/' },
       areaServed: s.trauma ? { '@type': 'Country', name: 'Україна' } : ['Львів', 'Харків'].map((n) => ({ '@type': 'City', name: n })),
       ...(s.trauma ? {} : { offers: { '@type': 'AggregateOffer', priceCurrency: 'UAH', lowPrice: s.from, ...(s.prices.rows.length > 1 ? { highPrice: 1800 } : {}) } }) },
     { '@type': 'BreadcrumbList', itemListElement: [['Головна', '/'], [s.name, url(s)]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },

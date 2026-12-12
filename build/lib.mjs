@@ -35,6 +35,10 @@ export const absolutize = (s) => s
   .replaceAll('href="favicon.svg"', 'href="/favicon.svg"');
 export const ARROW = '<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>';
 export const IG = 'https://www.instagram.com/laser_1064/';
+export const FB = 'https://www.facebook.com/share/1GKnPqbqLh/';
+// Google Maps reviews per city (Lviv: search link until the direct place link is provided)
+export const GOOGLE_KH = 'https://maps.app.goo.gl/ZyU4VFhyXE9fMc8v9';
+export const GOOGLE_LV = 'https://www.google.com/maps/search/?api=1&amp;query=%D0%A6%D0%B5%D0%BD%D1%82%D1%80+10%2F64+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2+%D0%A7%D0%BE%D1%80%D0%BD%D0%BE%D0%B2%D0%BE%D0%BB%D0%B0+67%D0%B2';
 export const GOOGLE = 'https://www.google.com/maps/search/?api=1&amp;query=%D0%A6%D0%B5%D0%BD%D1%82%D1%80+10%2F64';
 // ── Shared chunks
 export const top = absolutize(between(home, '  <!-- Reusable icons -->', '  <main>'));

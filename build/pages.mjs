@@ -2,12 +2,12 @@
 // Run: node build/pages.mjs  (after node build/services.mjs)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { root, SITE, home, keysy, between, esc, typo, attr, accent, absolutize, ARROW, IG, top, contacts, footer, words, write } from './lib.mjs';
+import { root, SITE, home, keysy, between, esc, typo, attr, accent, absolutize, ARROW, IG, FB, top, contacts, footer, words, write } from './lib.mjs';
 import { POSTS } from './blog-data.mjs';
 import { SERVICES } from './services-data.mjs';
 
 const TODAY = '2026-12-03';
-const PHONE = '+380&nbsp;67&nbsp;540&nbsp;0785';
+const PHONE = '+380&nbsp;50&nbsp;540&nbsp;0785';
 const FORM_URL = '/kontakty/#contact-form';
 const LOCS = [
   { city: 'Львів', addr: 'просп. В’ячеслава Чорновола, 67в', q: 'просп. Чорновола 67в, Львів',
@@ -84,7 +84,7 @@ ${faq.map(([q, a], i) => `          <div class="qa">
           </div>`).join('\n')}
         </div>`;
 const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) });
-const ORG = { '@type': 'MedicalBusiness', '@id': SITE + '/#org', name: 'Центр 10/64', url: SITE + '/', telephone: '+380675400785' };
+const ORG = { '@type': 'MedicalBusiness', '@id': SITE + '/#org', name: 'Центр 10/64', url: SITE + '/', telephone: '+380505400785' };
 
 // ── Blog: article body
 const slugify = (t) => t.toLowerCase().replace(/[«»"’'?:,.—–]/g, '').trim().replace(/\s+/g, '-');
@@ -213,7 +213,7 @@ const contactsPage = () => shell({
   title: 'Контакти Центру 10/64 — видалення татуювань і татуажу у Львові та Харкові',
   desc: 'Адреси Центру 10/64 у Львові (просп. Чорновола, 67в) і Харкові (вул. Миколаївська, 4), телефон, Instagram, як дістатися і де паркуватися. Надішліть фото — підкажемо метод і ціну.',
   ld: { '@context': 'https://schema.org', '@graph': [
-    { ...ORG, sameAs: [IG], department: LOCS.map((l) => ({ '@type': 'MedicalBusiness', name: `Центр 10/64 — ${l.city}`, telephone: '+380675400785', address: { '@type': 'PostalAddress', streetAddress: l.addr.replace(/ \(.*\)/, ''), addressLocality: l.city, addressCountry: 'UA' } })) },
+    { ...ORG, sameAs: [IG, FB], department: LOCS.map((l) => ({ '@type': 'MedicalBusiness', name: `Центр 10/64 — ${l.city}`, telephone: '+380505400785', address: { '@type': 'PostalAddress', streetAddress: l.addr.replace(/ \(.*\)/, ''), addressLocality: l.city, addressCountry: 'UA' } })) },
     { '@type': 'ContactPage', name: 'Контакти Центру 10/64', url: SITE + '/kontakty/' },
     crumbsLd([['Головна', '/'], ['Контакти', '/kontakty/']]),
   ] },
@@ -223,8 +223,15 @@ ${crumbs([['Головна', '/'], ['Контакти', '/kontakty/']])}
         <h1 class="h1" id="page-title">${accent(['Контакти', 'у Львові та Харкові'], true)}</h1>
         <p class="lead">${typo('Два центри з однаковими цінами та протоколами. Зателефонуйте, напишіть або надішліть фото — фахівець підкаже метод і вартість ще до візиту.')}</p>
         <div class="reach">
-          <a class="contact__big" href="tel:+380675400785">${PHONE}</a>
+          <a class="contact__big" href="tel:+380505400785">${PHONE}</a>
           <a class="btn btn--ghost" href="${IG}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg> Instagram @laser_1064</a>
+        </div>
+        <div class="chat">
+          <p class="chat__label">Написати адміністратору</p>
+          <div class="chat__btns">
+            <a class="btn btn--ghost chat__btn" href="https://t.me/+380505400785" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg> Telegram</a>
+            <a class="btn btn--ghost chat__btn" href="viber://chat?number=%2B380505400785"><svg class="ico" aria-hidden="true"><use href="#i-viber"/></svg> Viber</a>
+          </div>
         </div>
       </div>
     </section>
@@ -238,7 +245,7 @@ ${LOCS.map((l, i) => `        <article class="place" data-reveal>
             <dl class="place__dl">
               <div><dt>Як знайти</dt><dd>${typo(l.way)}</dd></div>
               <div><dt>Паркування</dt><dd>${typo(l.park)}</dd></div>
-              <div><dt>Телефон</dt><dd><a class="inline-link" href="tel:+380675400785">${PHONE}</a></dd></div>
+              <div><dt>Телефон</dt><dd><a class="inline-link" href="tel:+380505400785">${PHONE}</a></dd></div>
             </dl>
             <div class="place__btns">
               <a class="btn" href="${mapsUrl(l.q)}" target="_blank" rel="noopener">Google Maps ${ARROW}</a>
@@ -290,7 +297,7 @@ const aboutPage = () => {
     title: 'Про Центр 10/64 — експерти з видалення татуювань і татуажу | Львів, Харків',
     desc: 'Центр 10/64 з 2017 року займається тільки видаленням татуювань і перманентного макіяжу. 50 000+ процедур, медична освіта команди, авторська методика Ярослава Вінніченка, ULTRA REMOVER.',
     ld: { '@context': 'https://schema.org', '@graph': [
-      { ...ORG, foundingDate: '2017', founder: [{ '@type': 'Person', name: 'Ярослав Вінніченко' }, { '@type': 'Person', name: 'Марина Ларіна' }], numberOfEmployees: 5, sameAs: [IG] },
+      { ...ORG, foundingDate: '2017', founder: [{ '@type': 'Person', name: 'Ярослав Вінніченко' }, { '@type': 'Person', name: 'Марина Ларіна' }], numberOfEmployees: 5, sameAs: [IG, FB] },
       { '@type': 'AboutPage', name: 'Про Центр 10/64', url: SITE + '/pro-nas/' },
       crumbsLd([['Головна', '/'], ['Про нас', '/pro-nas/']]),
     ] },
@@ -302,7 +309,7 @@ ${crumbs([['Головна', '/'], ['Про нас', '/pro-nas/']])}
           <div class="ab-hero__side">
             <p class="lead">${typo('Центр 10/64 — не салон краси, а спеціалізований експертний центр, де щодня вирішують задачі з видалення татуювань і перманентного макіяжу будь-якого ступеня складності.')}</p>
             <div class="sv-ctas">
-              <a class="btn" href="#contact-form">Записатися на&nbsp;консультацію ${ARROW}</a>
+              <a class="btn" href="#contact-form"><span class="lbl">Записатись<span class="lbl-long"> на&nbsp;прийом</span></span> ${ARROW}</a>
               <a class="link link--btn" href="/keysy/">Наші&nbsp;результати</a>
             </div>
           </div>
