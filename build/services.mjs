@@ -207,7 +207,7 @@ ${s.prices.factors.map((f) => `              <li>${typo(f)}</li>`).join('\n')}
 ${s.prices.rows.map(([a, b, c]) => `                <tr><th scope="row">${typo(a)}${b ? `<small>${typo(b)}</small>` : ''}</th><td>${typo(c, { glue: false })}</td></tr>`).join('\n')}
               </tbody>
             </table>
-            <p class="price__note">${typo('Спосіб видалення та найкращий протокол визначає фахівець під час процедури.')}</p>
+            <p class="price__note">${typo('Спосіб видалення, найкращий і пріоритетний протокол визначає фахівець під час процедури.')}</p>
             <a class="btn btn--block" href="#contact-form">Дізнатися вартість ${ARROW}</a>
           </div>
         </div>
@@ -365,7 +365,7 @@ const jsonld = (s) => JSON.stringify({
     { '@type': 'Service', name: plain(s.h1.join(' ')), serviceType: s.name, description: s.desc, url: SITE + url(s),
       provider: { '@type': 'MedicalBusiness', '@id': SITE + '/#org', name: 'Центр 10/64', telephone: '+380505400785', url: SITE + '/' },
       areaServed: s.trauma ? { '@type': 'Country', name: 'Україна' } : ['Львів', 'Харків'].map((n) => ({ '@type': 'City', name: n })),
-      ...(s.trauma ? {} : { offers: { '@type': 'AggregateOffer', priceCurrency: 'UAH', lowPrice: s.from, ...(s.prices.rows.length > 1 ? { highPrice: 1800 } : {}) } }) },
+      ...(s.trauma ? {} : { offers: { '@type': 'AggregateOffer', priceCurrency: 'UAH', lowPrice: s.from, ...(s.high ? { highPrice: s.high } : {}) } }) },
     { '@type': 'BreadcrumbList', itemListElement: [['Головна', '/'], [s.name, url(s)]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
     { '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ],

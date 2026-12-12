@@ -240,6 +240,36 @@
     let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { count.textContent = `${index() + 1} / ${n}`; }, 60); }, { passive: true });
   });
 
+  // Homepage cases carousel: arrows move one "page" of cards, wrap at the ends; counter + progress
+  $$('[data-cases-slider]').forEach(sl => {
+    const track = $('[data-cases-track]', sl), count = $('[data-cases-count]', sl), bar = $('[data-cases-progress]', sl);
+    const cards = [...track.children], n = cards.length;
+    const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const perView = () => { // whole cards that fit inside the padded track
+      const cs = getComputedStyle(track), inner = track.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const gap = step() - cards[0].offsetWidth;
+      return Math.max(1, Math.floor((inner + gap) / step() + 0.05));
+    };
+    const first = () => Math.round(track.scrollLeft / step());
+    const max = () => track.scrollWidth - track.clientWidth - 2;
+    const update = () => {
+      const i = first(), v = perView(), last = Math.min(n, i + v);
+      count.textContent = v > 1 ? `${i + 1}–${last} / ${n}` : `${i + 1} / ${n}`;
+      bar.style.transform = `scaleX(${Math.max(.04, last / n)})`;
+    };
+    const move = (dir) => {
+      if (dir > 0 && track.scrollLeft >= max()) return track.scrollTo({ left: 0 });
+      if (dir < 0 && track.scrollLeft <= 2) return track.scrollTo({ left: track.scrollWidth });
+      track.scrollBy({ left: dir * step() * perView() });
+    };
+    $('[data-cases-prev]', sl).addEventListener('click', () => move(-1));
+    $('[data-cases-next]', sl).addEventListener('click', () => move(1));
+    track.addEventListener('keydown', (e) => { if (e.target !== track) return; if (e.key === 'ArrowRight') { e.preventDefault(); move(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); } });
+    let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    addEventListener('resize', update, { passive: true });
+    update();
+  });
+
   // Copy an address (for Waze, Google Maps, a taxi app)
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const label = b.textContent;

@@ -244,18 +244,10 @@ figure, blockquote { margin: 0; }
   .mobile-menu { padding-top: 96px; }
 }
 @media (min-width: 900px) { .header__call { display: none; } }
-/* Telegram chat with the admin: always in the header, on every screen size */
-@media (min-width: 900px) { .header__tg { display: grid; width: 40px; height: 40px; } }
-.header__tg svg { width: 19px; height: 19px; margin-left: -2px; }
 /* Very narrow phones: the CTA lives in the menu and across the page */
 .header .logo { flex-shrink: 0; }
-/* Phones: logo + Telegram + call + CTA + menu must fit without squeezing the logo */
-@media (max-width: 429px) {
-  .header__actions { gap: 6px; }
-  .header .btn--cta { padding: 0 12px; }
-}
 /* Very narrow phones: the CTA lives in the menu and across the page */
-@media (max-width: 389px) { .header .btn--cta { display: none; } }
+@media (max-width: 369px) { .header .btn--cta { display: none; } }
 
 .mobile-menu {
   position: fixed; inset: 0; z-index: 40; background: var(--bg); padding: 110px var(--gutter) var(--s-7);
@@ -835,13 +827,13 @@ figure, blockquote { margin: 0; }
 .filter--empty .filter__count { display: none; }
 
 .results-section { padding: var(--s-6) 0 calc(var(--section) * .6); }
-/* Even grid: every tile is 4:5. Photos are never cropped — taller or square collages sit centred on a soft background */
+/* Even grid: every preview is 4:5 and fills its tile; the full, uncropped collage opens in the lightbox */
 .results {
   display: grid; grid-template-columns: minmax(0, 1fr);
   gap: clamp(48px, 5vw, 80px) clamp(32px, 3.6vw, 56px);
 }
 .results .result__media { aspect-ratio: 4 / 5; background: var(--surface); }
-.results .result__media img { width: 100%; height: 100%; object-fit: contain; }
+.results .result__media img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 600px) { .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .results { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1360px) { .results { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -1401,9 +1393,9 @@ figure, blockquote { margin: 0; }
 @media (min-width: 900px) { .post__cover { aspect-ratio: 21 / 9; } }
 
 
-/* Mixed case strips: every tile 4:5, square collages sit centred, never cropped */
+/* Case strips: every preview 4:5, filled; the full collage opens in the lightbox */
 .results-strip .result:not(.result--ph) .result__media { aspect-ratio: 4 / 5; background: var(--surface); }
-.results-strip .result:not(.result--ph) .result__media img { width: 100%; height: 100%; object-fit: contain; }
+.results-strip .result:not(.result--ph) .result__media img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Chat with the admin: Telegram / Viber */
 .chat { display: grid; gap: var(--s-3); justify-items: start; }
@@ -1425,3 +1417,37 @@ figure, blockquote { margin: 0; }
   .header .header__phone { display: none; }
   .header .header__call { display: grid; width: 40px; height: 40px; }
 }
+
+/* Telegram chat: floating circle, bottom right, in Telegram's own colours */
+.tg-fab {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: radial-gradient(120% 120% at 30% 20%, #3DB7F2 0%, #229ED9 60%, #1C8CC4 100%);
+  box-shadow: 0 2px 6px rgba(20, 90, 140, .25), 0 10px 28px rgba(20, 90, 140, .28);
+  transition: transform .45s var(--ease-spring), opacity .3s var(--ease);
+}
+.tg-fab svg { width: 27px; height: 27px; margin: 2px 3px 0 0; }
+.tg-fab:hover { transform: translateY(-3px) scale(1.04); }
+.tg-fab:active { transform: scale(.93); }
+.tg-fab:focus-visible { outline: 2px solid #229ED9; outline-offset: 4px; }
+@media (min-width: 900px) { .tg-fab { right: 28px; bottom: 28px; width: 60px; height: 60px; } }
+/* Out of the way while the mobile menu is open (the photo viewer is a modal dialog above it) */
+.header.menu-open ~ .tg-fab { opacity: 0; pointer-events: none; }
+
+/* Homepage cases carousel: every case, swipe or arrows, 4 per view on desktop */
+.results-strip--carousel, .results-strip.results-strip--carousel {
+  display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 80%; gap: var(--s-5);
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scroll-behavior: smooth;
+  margin: 0 calc(var(--gutter) * -1); padding: 6px var(--gutter) var(--s-3); scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.results-strip--carousel:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+@media (min-width: 600px) { .results-strip.results-strip--carousel { grid-auto-columns: calc((100% - var(--gutter) * 2 - var(--s-5)) / 2.15); } }
+@media (min-width: 900px) and (max-width: 1099px) { .results-strip.results-strip--carousel { grid-auto-columns: calc((100% - var(--gutter) * 2 - var(--s-5) * 2) / 3.15); } }
+@media (min-width: 1100px) { .results-strip.results-strip--carousel { margin: 0; padding: 6px 0 var(--s-3); scroll-padding-inline: 0; grid-auto-columns: calc((100% - var(--s-5) * 3) / 4); } }
+.cases-slider__bar { margin-top: var(--s-5); display: flex; align-items: center; gap: var(--s-5); }
+.cases-slider__count { min-width: 5.5em; font-family: var(--f-display); font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cases-slider__progress { position: relative; flex: 1; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.cases-slider__progress span { position: absolute; inset: 0; background: var(--brand-deep); transform-origin: left; transform: scaleX(.05); transition: transform .5s var(--ease); }
+@media (max-width: 599px) { .cases-slider__count { min-width: 0; font-size: 16px; } }
+/* Keep the arrows clear of the floating Telegram button */
+@media (max-width: 899px) { .cases-slider__bar { padding-right: 76px; } }
