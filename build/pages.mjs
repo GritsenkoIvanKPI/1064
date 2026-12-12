@@ -247,15 +247,15 @@ ${LOCS.map((l) => `              <li><a href="#${l.id}"><b>${l.city}</b><span>${
     <section class="section contact" id="contacts" aria-labelledby="form-title">
       <div class="container contact__grid">
         <div class="contact__info">
-          <h2 class="h2" id="form-title">${accent(['Запитання', 'або фото на оцінку'], true)}</h2>
-          <p class="lead">${typo('Це не онлайн-запис, а звернення: спершу завжди консультація. Відповімо протягом робочого дня.')}</p>
-          <p class="sv-sub contact__tips-title">Що написати в повідомленні</p>
-          <ul class="price__factors">
-            <li>${typo('Що хочете видалити: тату, татуаж брів, губ чи повік')}</li>
-            <li>${typo('Скільки років малюнку та чи пробували його видаляти')}</li>
-            <li>${typo('У якому місті вам зручніше: Львів чи Харків')}</li>
-            <li>${typo('Фото при денному світлі допоможе оцінити пігмент')}</li>
+          <h2 class="h2" id="form-title">${accent(['Запишіться', 'на консультацію'], true)}</h2>
+          <p class="lead">${typo('Залиште заявку — адміністратор передзвонить протягом робочого дня й запише вас у зручний центр.')}</p>
+          <ul class="gets">
+${['Фахівець підкаже метод: лазер, ремувер чи їх поєднання', 'Назвемо орієнтовну кількість сеансів і вартість', 'Оберете зручний центр і час: Львів чи Харків'].map((t) => `            <li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${typo(t)}</span></li>`).join('\n')}
           </ul>
+          <div class="contact__now">
+            <p class="contact__now-label">Швидше зателефонувати?</p>
+            <a class="btn btn--brand contact__call" href="tel:+380505400785"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> ${PHONE}</a>
+          </div>
         </div>
 ${form.replace(/^ {2}/gm, '')}
       </div>

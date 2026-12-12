@@ -1280,6 +1280,16 @@ figure, blockquote { margin: 0; }
 .place__map { width: 100%; height: 100%; min-height: 260px; border: 0; border-radius: var(--r-md); background: var(--surface-2); filter: saturate(.75) sepia(.08); }
 @media (min-width: 1000px) { .place { grid-template-columns: 1fr 1.1fr; gap: var(--s-8); } }
 .contact__tips-title { margin: var(--s-6) 0 var(--s-3); font-size: clamp(20px, 1.8vw, 24px); }
+/* Contacts page: what the visitor gets + direct call */
+.gets { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-4); max-width: 480px; }
+.gets li { display: grid; grid-template-columns: 32px 1fr; gap: var(--s-3); align-items: start; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.gets .ico { width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: rgba(205, 161, 118, .2); color: var(--brand-deep); }
+.gets span { padding-top: 4px; }
+.contact__now { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-3); justify-items: start; max-width: 480px; }
+.contact__now-label { font-size: 14px; color: var(--muted); }
+.contact__call { min-height: 52px; padding: 0 24px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.contact__call .ico { width: 18px; height: 18px; }
+@media (max-width: 639px) { .contact__now { justify-items: stretch; } }
 .contact .contact__info .lead { margin-top: var(--s-4); max-width: 460px; }
 @media (max-width: 767px) { .place__btns { flex-direction: column; align-items: stretch; } .reach { flex-direction: column; align-items: stretch; } .reach .contact__big { text-align: left; } .post__cta-btns { flex-direction: column; } }
 
