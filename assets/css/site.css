@@ -1422,11 +1422,11 @@ figure, blockquote { margin: 0; }
 .tg-fab {
   position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
   width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff;
-  background: radial-gradient(120% 120% at 30% 20%, #3DB7F2 0%, #229ED9 60%, #1C8CC4 100%);
-  box-shadow: 0 2px 6px rgba(20, 90, 140, .25), 0 10px 28px rgba(20, 90, 140, .28);
+  background: linear-gradient(180deg, #4A9DD8 0%, #58AFEC 100%);
+  box-shadow: 0 1px 3px rgba(40, 110, 170, .22), 0 8px 22px rgba(40, 110, 170, .24);
   transition: transform .45s var(--ease-spring), opacity .3s var(--ease);
 }
-.tg-fab svg { width: 27px; height: 27px; margin: 2px 3px 0 0; }
+.tg-fab svg { width: 100%; height: 100%; }
 .tg-fab:hover { transform: translateY(-3px) scale(1.04); }
 .tg-fab:active { transform: scale(.93); }
 .tg-fab:focus-visible { outline: 2px solid #229ED9; outline-offset: 4px; }
