@@ -2,7 +2,7 @@
 // Run: node build/pages.mjs  (after node build/services.mjs)
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { root, SITE, home, keysy, between, esc, typo, attr, accent, absolutize, ARROW, IG, FB, top, contacts, footer, words, write } from './lib.mjs';
+import { root, SITE, home, keysy, between, esc, typo, rich, unlink, attr, accent, absolutize, ARROW, IG, FB, top, contacts, footer, words, write } from './lib.mjs';
 import { POSTS } from './blog-data.mjs';
 import { SERVICES } from './services-data.mjs';
 
@@ -10,7 +10,7 @@ const TODAY = '2026-12-03';
 const PHONE = '+380&nbsp;50&nbsp;540&nbsp;0785';
 const FORM_URL = '/kontakty/#contact-form';
 const LOCS = [
-  { id: 'lviv', city: 'Львів', addr: 'просп. В’ячеслава Чорновола, 67в', q: 'просп. Чорновола 67в, Львів',
+  { id: 'lviv', ll: '49.8603915,24.0171945', city: 'Львів', addr: 'просп. В’ячеслава Чорновола, 67в', q: 'просп. Чорновола 67в, Львів',
     way: 'У дворі за ТЦ «Інтерсіті», навпроти дитячого майданчика.',
     park: 'Поруч є місця для паркування на вулицях Окуневського, Панча, Кошиця, а також платний паркінг біля ТЦ «Арсен».' },
   { id: 'kharkiv', city: 'Харків', addr: 'вул. Миколаївська, 4 (колишня Короленка)', q: 'вул. Миколаївська 4, Харків',
@@ -19,13 +19,6 @@ const LOCS = [
 ];
 const enc = encodeURIComponent;
 
-// Links in copy: [text](/url/) — kept out of the typography pass so URLs stay intact
-const rich = (t) => {
-  const links = [];
-  t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, a, u) => { links.push([a, u]); return `\u0001${links.length - 1}\u0001`; });
-  let h = typo(t);
-  return h.replace(/\u0001(\d+)\u0001/g, (_, i) => `<a class="inline-link" href="${links[i][1]}">${typo(links[i][0], { glue: false })}</a>`);
-};
 const minutes = (p) => Math.max(1, Math.round(words([...p.body.filter((b) => typeof b[1] === 'string').map((b) => b[1]), ...p.body.filter((b) => b[0] === 'ul').flatMap((b) => b[1]), ...p.faq.flat(), ...p.cta[1]].join(' ')) / 180));
 const dateUa = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'][m - 1]} ${y}`; };
 
@@ -206,7 +199,8 @@ ${POSTS.map(postCard).join('\n')}
 ` });
 
 // ── Contacts
-const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&amp;query=${enc(q)}`;
+// Exact pin when known (ll = lat,lng), otherwise the address search
+const mapsUrl = (l) => `https://www.google.com/maps/search/?api=1&amp;query=${enc(l.ll || l.q)}`;
 const form = absolutize(between(home, '          <form class="form" id="contact-form"', '        </div>\n      </div>\n    </section>\n  </main>'));
 const contactsPage = () => shell({
   path: '/kontakty/', current: '/kontakty/', formHere: true,
@@ -273,12 +267,12 @@ ${LOCS.map((l, i) => `        <article class="place" id="${l.id}" data-reveal>
               <div><dt>Телефон</dt><dd><a class="inline-link" href="tel:+380505400785">${PHONE}</a></dd></div>
             </dl>
             <div class="place__btns">
-              <a class="btn" href="${mapsUrl(l.q)}" target="_blank" rel="noopener">Google Maps ${ARROW}</a>
+              <a class="btn" href="${mapsUrl(l)}" target="_blank" rel="noopener">Google Maps ${ARROW}</a>
               <button class="btn btn--ghost" type="button" data-copy="${attr(l.q)}">Скопіювати адресу</button>
             </div>
           </div>
           <div class="place__media">
-            <iframe class="place__map" title="Мапа: Центр 10/64, ${attr(l.city)}" src="https://www.google.com/maps?q=${enc(l.q)}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe class="place__map" title="Мапа: Центр 10/64, ${attr(l.city)}" src="https://www.google.com/maps?q=${enc(l.ll || l.q)}&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </article>`).join('\n')}
       </div>
@@ -406,7 +400,7 @@ ${TEAM.map(([n, r, slug]) => `          <li class="member" data-reveal>
           <article class="duo__card" data-reveal>
             ${photo('Система ULTRA REMOVER', 'duo__ph')}
             <h3 class="duo__title">ULTRA&nbsp;REMOVER</h3>
-            <p class="duo__text">${typo('Українська сертифікована система ремуверів, яку Марина Ларіна та Ярослав Вінніченко створили разом із науковцями Лабораторії Інноваційних Біотехнологій (Львів). Сьогодні нею користуються понад 1 000 спеціалістів з видалення перманентного макіяжу й татуювань.')}</p>
+            <p class="duo__text">${rich('Українська сертифікована система ремуверів, яку Марина Ларіна та Ярослав Вінніченко створили разом із науковцями Лабораторії Інноваційних Біотехнологій (Львів). Сьогодні нею користуються понад 1 000 спеціалістів з видалення перманентного макіяжу й татуювань. Більше про систему — на [ultraremover.com](https://ultraremover.com/).')}</p>
             <p class="duo__best"><b>У центрі</b>${typo('видаляємо нею пігменти, які не бере лазер')}</p>
           </article>
           <article class="duo__card" data-reveal>

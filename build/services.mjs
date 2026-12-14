@@ -4,7 +4,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { SERVICES } from './services-data.mjs';
 
-import { root, SITE, home, keysy, between, esc, typo, attr, accent, plain, absolutize, ARROW, phoneForm, casesSlider, keysyFigs, IG, GOOGLE_KH, GOOGLE_LV, top, contacts, footer } from './lib.mjs';
+import { root, SITE, home, keysy, between, esc, typo, rich, unlink, attr, accent, plain, absolutize, ARROW, phoneForm, casesSlider, keysyFigs, IG, GOOGLE_KH, GOOGLE_LV, top, contacts, footer } from './lib.mjs';
 
 const url = (s) => `/poslugy/${s.slug}/`;
 
@@ -95,7 +95,7 @@ const methods = (s) => `
 ${['laser', 'remover'].map((k) => { const [t, text, best] = s.methods[k]; return `          <article class="duo__card" data-reveal>
             <span class="duo__icon">${ICON[k]}</span>
             <h3 class="duo__title">${typo(t)}</h3>
-            <p class="duo__text">${typo(text)}</p>
+            <p class="duo__text">${rich(text)}</p>
             <p class="duo__best"><b>Коли обираємо</b>${typo(best)}</p>
           </article>`; }).join('\n')}
         </div>${picker(s.picker)}
@@ -268,10 +268,10 @@ const seo = (s) => `
         <div class="seo__head" data-reveal><h2 class="h2" id="seo-title">${accent(s.seo.h2, true)}</h2></div>
         <div class="seo__text" data-reveal>
           <div class="seo__lead">
-            <p>${typo(s.seo.p[0])}</p>
+            <p>${rich(s.seo.p[0])}</p>
           </div>
           <div class="seo__more" id="seo-more">
-${s.seo.p.slice(1).map((t) => `            <p>${typo(t)}</p>`).join('\n')}
+${s.seo.p.slice(1).map((t) => `            <p>${rich(t)}</p>`).join('\n')}
           </div>
           <button class="btn btn--ghost seo__toggle" type="button" aria-expanded="false" aria-controls="seo-more"><span data-label>Детальніше</span> <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
         </div>
@@ -287,7 +287,7 @@ ${head('faq-title', ['Часті', 'запитання'], s.faqLead)}
         <div class="faq__list" data-accordion data-reveal>
 ${s.faq.map(([q, a], i) => `          <div class="qa">
             <button class="qa__btn" type="button" aria-expanded="false" aria-controls="f${i + 1}" id="f${i + 1}-b"><h3 class="qa__q">${typo(q)}</h3><span class="step__plus" aria-hidden="true"></span></button>
-            <div class="qa__panel" id="f${i + 1}" role="region" aria-labelledby="f${i + 1}-b"><div><p>${typo(a)}</p></div></div>
+            <div class="qa__panel" id="f${i + 1}" role="region" aria-labelledby="f${i + 1}-b"><div><p>${rich(a)}</p></div></div>
           </div>`).join('\n')}
         </div>
       </div>
@@ -374,7 +374,7 @@ const jsonld = (s) => JSON.stringify({
       areaServed: s.trauma ? { '@type': 'Country', name: 'Україна' } : ['Львів', 'Харків'].map((n) => ({ '@type': 'City', name: n })),
       ...(s.trauma ? {} : { offers: { '@type': 'AggregateOffer', priceCurrency: 'UAH', lowPrice: s.from, ...(s.high ? { highPrice: s.high } : {}) } }) },
     { '@type': 'BreadcrumbList', itemListElement: [['Головна', '/'], [s.name, url(s)]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
-    { '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: unlink(plain(a)) } })) },
   ],
 }, null, 2).replace(/</g, '\\u003c');
 

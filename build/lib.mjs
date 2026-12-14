@@ -27,6 +27,18 @@ export function typo(t, { glue = true } = {}) {
   t = t.replace(/(?<![\p{L}/])([\p{L}\d]+-[\p{L}\d]+)(?![\p{L}])/gu, '<span class="nw">$1</span>');
   return t.replaceAll(N, '&nbsp;').replaceAll(WJ, '&#8288;');
 }
+// Links in copy: [text](url). Internal → same tab; external → new tab. Kept out of the typography pass so URLs stay intact.
+export const unlink = (t) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+export const rich = (t, opts) => {
+  const links = [];
+  t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, a, u) => { links.push([a, u]); return `\u0001${links.length - 1}\u0001`; });
+  const h = typo(t, opts);
+  return h.replace(/\u0001(\d+)\u0001/g, (_, i) => {
+    const [a, u] = links[i];
+    const ext = /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
+    return `<a class="inline-link" href="${u}"${ext}>${typo(a, { glue: false })}</a>`;
+  });
+};
 export const attr = (t) => esc(t).replace(/"/g, '&quot;');
 export const accent = ([a, b], block = false) => `${typo(a, { glue: false })} <span class="accent${block ? ' accent--block' : ''}">${typo(b, { glue: b.split(' ').length > 5 })}</span>`;
 export const plain = (t) => t.replace(/\*\*/g, '');
